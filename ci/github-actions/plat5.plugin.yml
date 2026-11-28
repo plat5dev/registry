@@ -1,0 +1,17 @@
+schema: 1
+name: github-actions
+type: ci
+description: GitHub Actions (validate/plan on PR, OIDC apply on merge, Docker build)
+cli: ">=0.18.0"
+
+target: .
+prompts:
+  - key: control_plane_url
+    type: input
+    title: Production control plane URL (optional)
+    placeholder: https://cp.example.com
+    required: false
+
+render:
+  - .github/workflows/plat5-config.yml
+  - .github/workflows/docker.yml

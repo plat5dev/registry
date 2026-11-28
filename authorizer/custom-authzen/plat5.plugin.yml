@@ -1,0 +1,52 @@
+schema: 1
+name: custom-authzen
+type: authorizer
+description: Bring your own OpenID AuthZEN 1.0 PDP endpoint
+cli: ">=0.18.0"
+
+prompts:
+  - key: url
+    type: input
+    title: AuthZEN 1.0 PDP base URL
+    placeholder: https://pdp.example.com
+    validate: http_url
+  - key: separator
+    type: select
+    title: Permission separator
+    default: ":"
+    options:
+      - { label: ":  (default, e.g. project:read)", value: ":" }
+      - { label: "_  (Topaz-style, e.g. project_read)", value: "_" }
+      - { label: ".  (dot, e.g. project.read)", value: "." }
+      - { label: "-  (hyphen, e.g. project-read)", value: "-" }
+  - key: token
+    type: secret
+    env: PLAT5_AUTHORIZER_TOKEN
+    title: Bearer token for PDP (optional)
+    required: false
+
+fragments:
+  plat5:
+    roles: null
+    creator_role: null
+    custom_roles: null
+    permissions: null
+    authorizer:
+      url: "[[.Prompt.url]]"
+      timeout: 2s
+      cache_ttl: 5s
+      negative_cache_ttl: 2s
+  operator:
+    authorizer:
+      mode: authzen
+      url: "[[.Prompt.url]]"
+      timeout: 2s
+  local:
+    routes:
+      permission_separator: "[[.Prompt.separator]]"
+  env:
+    - name: PLAT5_AUTHORIZER_TOKEN
+      value: "[[.Prompt.token]]"
+      secret: true
+  gitignore:
+    - ".env.local"

@@ -1,0 +1,17 @@
+schema: 1
+name: enterprise-sso
+type: recipe
+description: Enterprise 3-level hierarchy + Cerbos AuthZEN + Go Fiber API + GitHub Actions + overlays
+cli: ">=0.18.0"
+
+recipe:
+  preset: enterprise
+  auth: plat5-auth
+  authz: cerbos
+  operator-authz: cerbos
+  service: [go-fiber-api]
+  customer-console: solid-customer-console
+  operator-console: solid-operator-console
+  observability: local-lgtm
+  ci: [github-actions]
+  deploy: [env-overlays]

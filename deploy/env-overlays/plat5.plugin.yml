@@ -1,0 +1,13 @@
+schema: 1
+name: env-overlays
+type: deploy
+description: Environment overlays (plat5.staging.yml and plat5.prod.yml)
+cli: ">=0.18.0"
+
+target: .
+render:
+  - plat5.staging.yml
+  - plat5.prod.yml
+
+next:
+  - "Apply with overlays: plat5 plan -f plat5.yml -f plat5.prod.yml"

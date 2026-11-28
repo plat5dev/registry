@@ -1,0 +1,41 @@
+schema: 1
+name: okta
+type: idp
+description: Okta Workforce / Customer OIDC
+cli: ">=0.18.0"
+
+prompts:
+  - key: issuer
+    type: input
+    title: Okta Authorization Server Issuer URL
+    placeholder: https://acme.okta.com/oauth2/default
+    validate: http_url
+  - key: audience
+    type: input
+    title: Expected JWT audience
+    default: api://default
+    validate: nonempty
+  - key: client_id
+    type: input
+    title: Application Client ID (for console sign-in)
+    required: false
+
+verify:
+  http_get: "[[trimSuffix .Prompt.issuer \"/\"]]/v1/keys"
+  expect_status: 200
+  label: Verifying Okta JWKS endpoint
+
+fragments:
+  local:
+    modules:
+      auth: false
+    idp:
+      issuer: "[[trimSuffix .Prompt.issuer \"/\"]]"
+      jwks_uri: "[[trimSuffix .Prompt.issuer \"/\"]]/v1/keys"
+      audiences: ["[[.Prompt.audience]]"]
+      client_id: "[[.Prompt.client_id]]"
+      subject_claim: sub
+      name_claims: [name, preferred_username]
+
+next:
+  - "In Okta → Application Settings, add the console origin + /callback as a Sign-in redirect URI"

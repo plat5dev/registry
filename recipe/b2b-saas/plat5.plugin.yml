@@ -1,0 +1,16 @@
+schema: 1
+name: b2b-saas
+type: recipe
+description: SaaS hierarchy + Go Fiber API + Solid consoles + GitHub Actions + env overlays
+cli: ">=0.18.0"
+
+recipe:
+  preset: saas
+  auth: plat5-auth
+  authz: plat5-rbac
+  service: [go-fiber-api]
+  customer-console: solid-customer-console
+  operator-console: solid-operator-console
+  observability: local-lgtm
+  ci: [github-actions]
+  deploy: [env-overlays]

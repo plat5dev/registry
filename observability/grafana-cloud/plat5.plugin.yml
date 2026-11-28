@@ -1,0 +1,41 @@
+schema: 1
+name: grafana-cloud
+type: observability
+description: Grafana Cloud via local Alloy OTLP collector
+cli: ">=0.18.0"
+
+prompts:
+  - key: otlp_endpoint
+    type: input
+    title: Grafana Cloud OTLP Gateway URL
+    placeholder: https://otlp-gateway-prod-us-east-0.grafana.net/otlp
+    validate: http_url
+  - key: instance_id
+    type: input
+    title: Grafana Cloud Instance ID
+    validate: nonempty
+  - key: api_token
+    type: secret
+    env: GRAFANA_CLOUD_TOKEN
+    title: Grafana Cloud API Token
+    help: Create in Grafana Cloud Portal → OpenTelemetry → Configure
+
+fragments:
+  local:
+    modules:
+      observability: true
+    observability:
+      mode: alloy-only
+    otel:
+      endpoint: "[[.Prompt.otlp_endpoint]]"
+  env:
+    - name: GRAFANA_CLOUD_INSTANCE_ID
+      value: "[[.Prompt.instance_id]]"
+      secret: false
+      comment: Grafana Cloud OTLP instance ID
+    - name: GRAFANA_CLOUD_TOKEN
+      value: "[[.Prompt.api_token]]"
+      secret: true
+      comment: Grafana Cloud OTLP write token
+  gitignore:
+    - ".env.local"

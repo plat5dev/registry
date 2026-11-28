@@ -1,0 +1,34 @@
+schema: 1
+name: topaz
+type: authorizer
+description: Topaz ReBAC directory & authorizer (OpenID AuthZEN 1.0)
+cli: ">=0.18.0"
+
+capabilities:
+  permission_separator: "_"
+  authz_style: rebac
+
+target: authorizer
+fragments:
+  plat5:
+    roles: null
+    creator_role: null
+    custom_roles: null
+    permissions: null
+    authorizer:
+      url: http://topaz:9393
+      timeout: 2s
+      cache_ttl: 5s
+      negative_cache_ttl: 2s
+  operator:
+    authorizer:
+      mode: authzen
+      url: http://topaz:9393
+      timeout: 2s
+  local:
+    routes:
+      permission_separator: "_"
+  infra_compose: docker-compose.yml
+
+next:
+  - "Edit authorizer/manifest.yaml to customize your Topaz ReBAC directory model"

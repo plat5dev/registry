@@ -1,0 +1,35 @@
+schema: 1
+name: custom-otlp
+type: observability
+description: Send OTLP directly to any collector (Honeycomb, Axiom, Datadog, …)
+cli: ">=0.18.0"
+
+prompts:
+  - key: endpoint
+    type: input
+    title: OTLP HTTP endpoint
+    placeholder: https://api.honeycomb.io
+    validate: http_url
+  - key: header_name
+    type: input
+    title: Auth header name (optional, e.g. x-honeycomb-team or Authorization)
+    required: false
+  - key: header_value
+    type: secret
+    env: OTEL_AUTH_HEADER_VALUE
+    title: Auth header value
+    when: "header_name != "
+    required: false
+
+fragments:
+  local:
+    modules:
+      observability: false
+    otel:
+      endpoint: "[[.Prompt.endpoint]]"
+  env:
+    - name: OTEL_AUTH_HEADER_VALUE
+      value: "[[.Prompt.header_value]]"
+      secret: true
+  gitignore:
+    - ".env.local"

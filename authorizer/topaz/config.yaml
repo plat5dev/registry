@@ -1,0 +1,15 @@
+logging:
+  prod: true
+  log_level: info
+
+directory_config:
+  edge:
+    db_path: /data/directory.db
+    request_timeout: 5s
+
+api:
+  gateway:
+    listen_address: 0.0.0.0:9393
+    allowed_origins: ["*"]
+  grpc:
+    listen_address: 0.0.0.0:9292

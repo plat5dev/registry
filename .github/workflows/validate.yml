@@ -1,0 +1,16 @@
+name: Validate Registry
+
+on:
+  pull_request:
+  push:
+    branches: [master, main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install plat5 CLI
+        run: curl -fsSL https://plat5.com/install.sh | sh
+      - name: Validate registry.yml and inline manifests
+        run: plat5 registry validate .

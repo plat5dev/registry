@@ -1,0 +1,14 @@
+schema: 1
+name: quickstart
+type: recipe
+description: SaaS hierarchy + Bun/Effect API + Solid consoles + local Auth & LGTM
+cli: ">=0.18.0"
+
+recipe:
+  preset: saas
+  auth: plat5-auth
+  authz: plat5-rbac
+  service: [bun-effect-api]
+  customer-console: solid-customer-console
+  operator-console: solid-operator-console
+  observability: local-lgtm

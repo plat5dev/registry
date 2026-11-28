@@ -1,0 +1,77 @@
+schema: 1
+name: enterprise
+type: preset
+description: organization -> project -> environment, custom roles, tiered rate limits, SSO policy claims
+cli: ">=0.18.0"
+
+fragments:
+  plat5:
+    deletion_grace: 30d
+    reserved_slugs: [new, settings, api, admin]
+    policy_claims: [amr, idp_connection]
+    kinds:
+      organization:
+        path: /orgs/{organization}
+        list_permission: "[[.Perm \"organization\" \"read\"]]"
+      project:
+        parent: organization
+        path: /projects/{project}
+        list_permission: "[[.Perm \"project\" \"read\"]]"
+        bind_creator: false
+      environment:
+        parent: project
+        path: /envs/{environment}
+        list_permission: "[[.Perm \"project\" \"read\"]]"
+        bind_creator: false
+    roles:
+      admin:
+        permissions: ["*"]
+        bindable_at: [organization, project, environment]
+      member:
+        permissions: ["[[.Perm \"organization\" \"read\"]]"]
+        bindable_at: [organization]
+      developer:
+        includes: [member]
+        permissions:
+          - "[[.Perm \"project\" \"read\"]]"
+          - "[[.Perm \"project\" \"write\"]]"
+          - "[[.Perm \"project\" \"bindings\" \"read\"]]"
+        bindable_at: [organization, project, environment]
+      viewer:
+        includes: [member]
+        permissions: ["[[.Perm \"project\" \"read\"]]"]
+        bindable_at: [organization, project, environment]
+    creator_role: admin
+    custom_roles: true
+    permissions:
+      "[[.Perm \"organization\" \"read\"]]":
+        description: Read organization metadata
+        bindable_at: [organization]
+      "[[.Perm \"project\" \"read\"]]":
+        description: Read projects and environments
+        bindable_at: [organization, project, environment]
+      "[[.Perm \"project\" \"write\"]]":
+        description: Modify projects and environments
+        bindable_at: [organization, project, environment]
+      "[[.Perm \"audit\" \"read\"]]":
+        description: Read organization and project audit logs
+        bindable_at: [organization, project]
+      "[[.Perm \"organization\" \"bindings\" \"write\"]]":
+        description: Manage organization access bindings, groups, and security policy
+        custom_role_assignable: false
+      "[[.Perm \"project\" \"bindings\" \"write\"]]":
+        description: Manage project access bindings and service accounts
+        custom_role_assignable: false
+    rate_limits:
+      standard:
+        requests: 100
+        window: 1s
+        tiers:
+          free: { requests: 60, window: 1s }
+          pro: { requests: 500, window: 1s }
+          enterprise: { requests: 2000, window: 1s }
+    defaults:
+      rate_limit: [standard]
+  local:
+    gateway:
+      scope_claim: scope

@@ -1,0 +1,44 @@
+name: Plat5 Config
+
+on:
+  pull_request:
+    paths:
+      - "plat5*.yml"
+      - "services/**"
+  push:
+    branches: [main, master]
+    paths:
+      - "plat5*.yml"
+      - "services/**"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  validate-and-plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install plat5 CLI
+        run: curl -fsSL https://plat5.com/install.sh | sh
+      - name: Validate config offline
+        run: plat5 validate
+      - name: Plan against production
+        if: ${{ vars.PLAT5_CONTROL_PLANE_URL != '' }}
+        env:
+          PLAT5_CONTROL_PLANE_URL: ${{ vars.PLAT5_CONTROL_PLANE_URL }}
+        run: plat5 plan
+
+  apply:
+    if: github.event_name == 'push' && vars.PLAT5_CONTROL_PLANE_URL != ''
+    needs: validate-and-plan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install plat5 CLI
+        run: curl -fsSL https://plat5.com/install.sh | sh
+      - name: Apply config via GitHub OIDC
+        env:
+          PLAT5_CONTROL_PLANE_URL: ${{ vars.PLAT5_CONTROL_PLANE_URL }}
+        run: plat5 apply --auto-approve --reason "CI merge ${{ github.sha }}"

@@ -1,0 +1,42 @@
+schema: 1
+name: auth0
+type: idp
+description: Auth0 OIDC / OAuth 2.0
+cli: ">=0.18.0"
+
+prompts:
+  - key: domain
+    type: input
+    title: Auth0 tenant domain
+    placeholder: acme.us.auth0.com
+    validate: hostname
+  - key: audience
+    type: input
+    title: API audience (identifier)
+    placeholder: https://api.acme.com
+    validate: nonempty
+  - key: client_id
+    type: input
+    title: Application Client ID (for console sign-in)
+    placeholder: your-spa-client-id
+    required: false
+
+verify:
+  http_get: "https://[[.Prompt.domain]]/.well-known/jwks.json"
+  expect_status: 200
+  label: Verifying Auth0 JWKS endpoint
+
+fragments:
+  local:
+    modules:
+      auth: false
+    idp:
+      issuer: "https://[[.Prompt.domain]]/"
+      jwks_uri: "https://[[.Prompt.domain]]/.well-known/jwks.json"
+      audiences: ["[[.Prompt.audience]]"]
+      client_id: "[[.Prompt.client_id]]"
+      subject_claim: sub
+      name_claims: [name, nickname]
+
+next:
+  - "In Auth0 → Application Settings, add http://localhost:3001/callback to Allowed Callback URLs and http://localhost:3001 to Allowed Web Origins"

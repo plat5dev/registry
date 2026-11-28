@@ -1,0 +1,26 @@
+schema: 1
+name: keycloak
+type: idp
+description: Local Keycloak Docker container (enterprise OIDC/SAML testing)
+cli: ">=0.18.0"
+
+target: idp
+render:
+  - docker-compose.yml
+  - realm-export.json
+
+fragments:
+  local:
+    modules:
+      auth: false
+    idp:
+      issuer: "http://localhost:8080/realms/[[.ProjectID]]"
+      jwks_uri: "http://keycloak:8080/realms/[[.ProjectID]]/protocol/openid-connect/certs"
+      audiences: ["plat5"]
+      client_id: "plat5"
+      subject_claim: sub
+      name_claims: [name, preferred_username]
+  infra_compose: docker-compose.yml
+
+next:
+  - "Keycloak admin console: http://localhost:8080 (admin / admin), realm [[.ProjectID]]"
