@@ -25,14 +25,17 @@ jobs:
       - name: Validate config offline
         run: plat5 validate
       - name: Plan against production
-        if: ${{ vars.PLAT5_CONTROL_PLANE_URL != '' }}
+[[if .Prompt.control_plane_url]]        env:
+          PLAT5_CONTROL_PLANE_URL: ${{ vars.PLAT5_CONTROL_PLANE_URL || '[[.Prompt.control_plane_url]]' }}
+[[else]]        if: ${{ vars.PLAT5_CONTROL_PLANE_URL != '' }}
         env:
           PLAT5_CONTROL_PLANE_URL: ${{ vars.PLAT5_CONTROL_PLANE_URL }}
-        run: plat5 plan
+[[end]]        run: plat5 plan
 
   apply:
-    if: github.event_name == 'push' && vars.PLAT5_CONTROL_PLANE_URL != ''
-    needs: validate-and-plan
+[[if .Prompt.control_plane_url]]    if: github.event_name == 'push'
+[[else]]    if: github.event_name == 'push' && vars.PLAT5_CONTROL_PLANE_URL != ''
+[[end]]    needs: validate-and-plan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,5 +43,6 @@ jobs:
         run: curl -fsSL https://plat5.com/install.sh | sh
       - name: Apply config via GitHub OIDC
         env:
-          PLAT5_CONTROL_PLANE_URL: ${{ vars.PLAT5_CONTROL_PLANE_URL }}
-        run: plat5 apply --auto-approve --reason "CI merge ${{ github.sha }}"
+[[if .Prompt.control_plane_url]]          PLAT5_CONTROL_PLANE_URL: ${{ vars.PLAT5_CONTROL_PLANE_URL || '[[.Prompt.control_plane_url]]' }}
+[[else]]          PLAT5_CONTROL_PLANE_URL: ${{ vars.PLAT5_CONTROL_PLANE_URL }}
+[[end]]        run: plat5 apply --auto-approve --reason "CI merge ${{ github.sha }}"

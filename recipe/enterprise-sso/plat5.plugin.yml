@@ -9,7 +9,7 @@ recipe:
   auth: plat5-auth
   authz: cerbos
   operator-authz: cerbos
-  service: [go-fiber-api]
+  service: [go-fiber-tasks-api]
   customer-console: solid-customer-console
   operator-console: solid-operator-console
   observability: local-lgtm

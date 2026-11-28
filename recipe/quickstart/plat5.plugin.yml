@@ -8,7 +8,7 @@ recipe:
   preset: saas
   auth: plat5-auth
   authz: plat5-rbac
-  service: [bun-effect-api]
+  service: [bun-effect-tasks-api]
   customer-console: solid-customer-console
   operator-console: solid-operator-console
   observability: local-lgtm

@@ -36,11 +36,13 @@ fragments:
       timeout: 2s
       cache_ttl: 5s
       negative_cache_ttl: 2s
+      "[[if .Prompt.token]]token_env[[end]]": PLAT5_AUTHORIZER_TOKEN
   operator:
     authorizer:
       mode: authzen
       url: "[[.Prompt.url]]"
       timeout: 2s
+      "[[if .Prompt.token]]token_env[[end]]": PLAT5_AUTHORIZER_TOKEN
   local:
     routes:
       permission_separator: "[[.Prompt.separator]]"

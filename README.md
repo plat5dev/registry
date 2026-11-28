@@ -13,7 +13,7 @@ First-party plugins use the exact same `registry.yml` and `plat5.plugin.yml` for
 - `ci/` — CI workflows (`github-actions`)
 - `deploy/` — Deployment overlays (`env-overlays`)
 - `recipe/` — Pre-selected starter stacks (`quickstart`, `b2b-saas`, `enterprise-sso`)
-- External templates indexed from [`plat5dev/templates`](https://github.com/plat5dev/templates) (`go-fiber-api`, `bun-effect-api`, `node-fastify-api`, `go-topaz-api`, `solid-customer-console`, `solid-operator-console`)
+- External templates indexed from [`plat5dev/templates`](https://github.com/plat5dev/templates) (`go-fiber-service`, `bun-effect-service`, `node-fastify-service`, `go-fiber-tasks-api`, `bun-effect-tasks-api`, `node-fastify-tasks-api`, `go-topaz-documents-api`, `solid-customer-console`, `solid-operator-console`)
 
 ## Validate locally
 
