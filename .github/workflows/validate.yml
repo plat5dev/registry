@@ -12,5 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install plat5 CLI
         run: curl -fsSL https://plat5.com/install.sh | sh
-      - name: Validate registry.yml and inline manifests
+      - name: Validate registry.yml, inline manifests, and sample assemblies
         run: plat5 registry validate .
+      - name: Live remote init smoke test (quickstart recipe)
+        run: |
+          plat5 init /tmp/plat5-smoke --registry . --recipe quickstart -y
+          cd /tmp/plat5-smoke && plat5 validate
