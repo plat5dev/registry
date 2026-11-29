@@ -1,0 +1,18 @@
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: "default"
+  resource: "environment"
+  rules:
+    - actions: ["*"]
+      effect: EFFECT_ALLOW
+      roles: ["admin", "owner"]
+    - actions:
+        - "environment:read"
+        - "environment:write"
+        - "audit:read"
+      effect: EFFECT_ALLOW
+      roles: ["member", "editor"]
+    - actions:
+        - "environment:read"
+      effect: EFFECT_ALLOW
+      roles: ["viewer"]

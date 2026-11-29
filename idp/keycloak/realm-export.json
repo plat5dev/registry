@@ -22,6 +22,26 @@
           }
         }
       ]
+    },
+    {
+      "clientId": "operator-console",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["http://localhost:5412/*"],
+      "webOrigins": ["http://localhost:5412"],
+      "protocolMappers": [
+        {
+          "name": "operator-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "operator-console",
+            "access.token.claim": "true"
+          }
+        }
+      ]
     }
   ],
   "users": [
@@ -30,6 +50,17 @@
       "email": "dev@example.com",
       "firstName": "Dev",
       "lastName": "Person",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "password", "temporary": false }
+      ]
+    },
+    {
+      "username": "operator",
+      "email": "operator@example.com",
+      "firstName": "Operator",
+      "lastName": "Admin",
       "enabled": true,
       "emailVerified": true,
       "credentials": [

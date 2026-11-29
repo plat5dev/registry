@@ -5,4 +5,14 @@ resourcePolicy:
   rules:
     - actions: ["*"]
       effect: EFFECT_ALLOW
-      roles: ["*"]
+      roles: ["admin", "owner"]
+    - actions:
+        - "organization:read"
+        - "project:read"
+        - "audit:read"
+      effect: EFFECT_ALLOW
+      roles: ["member", "editor", "viewer"]
+    - actions:
+        - "project:create"
+      effect: EFFECT_ALLOW
+      roles: ["member", "editor"]

@@ -27,7 +27,7 @@ fragments:
       observability: false
     otel:
       endpoint: "[[.Prompt.endpoint]]"
-      headers:
+      "[[if .Prompt.header_name]]headers[[end]]":
         "[[.Prompt.header_name]]": "${OTEL_AUTH_HEADER_VALUE}"
   env:
     - name: OTEL_AUTH_HEADER_VALUE

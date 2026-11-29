@@ -1,0 +1,12 @@
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: "default"
+  resource: "operator"
+  rules:
+    - actions: ["*"]
+      effect: EFFECT_ALLOW
+      roles: ["operator", "support-admin", "admin"]
+    - actions:
+        - "GET"
+      effect: EFFECT_ALLOW
+      roles: ["support-readonly"]
