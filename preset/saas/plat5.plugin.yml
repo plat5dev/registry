@@ -1,7 +1,7 @@
 schema: 1
 name: saas
 type: preset
-description: organization -> project, default-deny projects, guest invites
+description: organization -> project, default-deny projects
 cli: ">=0.18.0"
 
 fragments:

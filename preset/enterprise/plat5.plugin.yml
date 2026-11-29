@@ -42,26 +42,26 @@ fragments:
         permissions: ["[[.Perm \"project\" \"read\"]]"]
         bindable_at: [organization, project, environment]
     creator_role: admin
-    custom_roles: true
-    permissions:
-      "[[.Perm \"organization\" \"read\"]]":
-        description: Read organization metadata
-        bindable_at: [organization]
-      "[[.Perm \"project\" \"read\"]]":
-        description: Read projects and environments
-        bindable_at: [organization, project, environment]
-      "[[.Perm \"project\" \"write\"]]":
-        description: Modify projects and environments
-        bindable_at: [organization, project, environment]
-      "[[.Perm \"audit\" \"read\"]]":
-        description: Read organization and project audit logs
-        bindable_at: [organization, project]
-      "[[.Perm \"organization\" \"bindings\" \"write\"]]":
-        description: Manage organization access bindings, groups, and security policy
-        custom_role_assignable: false
-      "[[.Perm \"project\" \"bindings\" \"write\"]]":
-        description: Manage project access bindings and service accounts
-        custom_role_assignable: false
+    custom_roles:
+      permissions:
+        "[[.Perm \"organization\" \"read\"]]":
+          description: Read organization metadata
+          bindable_at: [organization]
+        "[[.Perm \"project\" \"read\"]]":
+          description: Read projects and environments
+          bindable_at: [organization, project, environment]
+        "[[.Perm \"project\" \"write\"]]":
+          description: Modify projects and environments
+          bindable_at: [organization, project, environment]
+        "[[.Perm \"audit\" \"read\"]]":
+          description: Read organization and project audit logs
+          bindable_at: [organization, project]
+        "[[.Perm \"organization\" \"bindings\" \"write\"]]":
+          description: Manage organization access bindings, groups, and security policy
+          assignable: false
+        "[[.Perm \"project\" \"bindings\" \"write\"]]":
+          description: Manage project access bindings and service accounts
+          assignable: false
     rate_limits:
       standard:
         requests: 100

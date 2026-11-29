@@ -14,7 +14,6 @@ fragments:
     roles: null
     creator_role: null
     custom_roles: null
-    permissions: null
     authorizer:
       url: http://cerbos:3592
       timeout: 2s

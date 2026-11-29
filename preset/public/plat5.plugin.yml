@@ -1,7 +1,7 @@
 schema: 1
 name: public
 type: preset
-description: organization (subdomain host) -> project
+description: organization -> project (public routes and edge-proxy subdomains)
 cli: ">=0.18.0"
 
 fragments:
@@ -12,7 +12,6 @@ fragments:
       organization:
         path: /orgs/{organization}
         list_permission: "[[.Perm \"organization\" \"read\"]]"
-        host: "{organization}.localhost"
       project:
         parent: organization
         path: /projects/{project}
