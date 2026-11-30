@@ -1,14 +1,14 @@
 schema: 1
 name: enterprise-sso
 type: recipe
-description: Enterprise 3-level hierarchy + Cerbos AuthZEN + Go Fiber API + GitHub Actions + overlays
+description: Enterprise 3-level hierarchy + Keycloak SSO + Go Fiber API + GitHub Actions + overlays
 cli: ">=0.18.0"
 
 recipe:
   preset: enterprise
-  idp: plat5-auth
-  authorizer: cerbos
-  operator-authorizer: cerbos
+  idp: keycloak
+  operator-idp: keycloak
+  authorizer: plat5-rbac
   service: [go-fiber-tasks-api]
   customer-console: solid-customer-console
   operator-console: solid-operator-console

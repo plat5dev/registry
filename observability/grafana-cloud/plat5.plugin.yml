@@ -16,18 +16,17 @@ prompts:
     validate: nonempty
   - key: api_token
     type: secret
-    env: GRAFANA_CLOUD_TOKEN
     title: Grafana Cloud API Token
     help: Create in Grafana Cloud Portal → OpenTelemetry → Configure
 
 fragments:
   local:
-    modules:
-      observability: true
     observability:
       mode: alloy-only
     otel:
       endpoint: "[[.Prompt.otlp_endpoint]]"
+      headers:
+        Authorization: "Basic ${GRAFANA_CLOUD_OTLP_AUTH}"
   env:
     - name: GRAFANA_CLOUD_INSTANCE_ID
       value: "[[.Prompt.instance_id]]"
@@ -37,5 +36,9 @@ fragments:
       value: "[[.Prompt.api_token]]"
       secret: true
       comment: Grafana Cloud OTLP write token
+    - name: GRAFANA_CLOUD_OTLP_AUTH
+      value: '[[printf "%s:%s" .Prompt.instance_id .Prompt.api_token | base64]]'
+      secret: true
+      comment: Base64(instance_id:token) for Alloy OTLP Basic Authorization header
   gitignore:
     - ".env.local"

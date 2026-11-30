@@ -8,23 +8,24 @@ capabilities:
   permission_separator: "_"
   authorizer_style: rebac
 
-target: authorizer
 fragments:
   plat5:
     roles: null
     creator_role: null
     custom_roles: null
     authorizer:
-      url: http://topaz:9393
-      timeout: 2s
-      cache_ttl: 5s
-      negative_cache_ttl: 2s
+      mode: authzen
   operator:
     authorizer:
       mode: authzen
       url: http://topaz:9393
       timeout: 2s
   local:
+    authorizer:
+      url: http://topaz:9393
+      timeout: 2s
+      cache_ttl: 5s
+      negative_cache_ttl: 2s
     routes:
       permission_separator: "_"
   infra_compose: docker-compose.yml

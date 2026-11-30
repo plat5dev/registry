@@ -23,14 +23,24 @@ jobs:
       - name: Install plat5 CLI
         run: curl -fsSL https://plat5.com/install.sh | sh
       - name: Validate config offline
-        run: plat5 validate
+        run: |
+          if [ -f plat5.prod.yml ]; then
+            plat5 validate -f plat5.yml -f plat5.prod.yml
+          else
+            plat5 validate
+          fi
       - name: Plan against production
 [[if .Prompt.control_plane_url]]        env:
           PLAT5_CONTROL_PLANE_URL: ${{ vars.PLAT5_CONTROL_PLANE_URL || '[[.Prompt.control_plane_url]]' }}
 [[else]]        if: ${{ vars.PLAT5_CONTROL_PLANE_URL != '' }}
         env:
           PLAT5_CONTROL_PLANE_URL: ${{ vars.PLAT5_CONTROL_PLANE_URL }}
-[[end]]        run: plat5 plan
+[[end]]        run: |
+          if [ -f plat5.prod.yml ]; then
+            plat5 plan -f plat5.yml -f plat5.prod.yml
+          else
+            plat5 plan
+          fi
 
   apply:
 [[if .Prompt.control_plane_url]]    if: github.event_name == 'push'
@@ -45,4 +55,9 @@ jobs:
         env:
 [[if .Prompt.control_plane_url]]          PLAT5_CONTROL_PLANE_URL: ${{ vars.PLAT5_CONTROL_PLANE_URL || '[[.Prompt.control_plane_url]]' }}
 [[else]]          PLAT5_CONTROL_PLANE_URL: ${{ vars.PLAT5_CONTROL_PLANE_URL }}
-[[end]]        run: plat5 apply --auto-approve --reason "CI merge ${{ github.sha }}"
+[[end]]        run: |
+          if [ -f plat5.prod.yml ]; then
+            plat5 apply --auto-approve -f plat5.yml -f plat5.prod.yml --reason "CI merge ${{ github.sha }}"
+          else
+            plat5 apply --auto-approve --reason "CI merge ${{ github.sha }}"
+          fi

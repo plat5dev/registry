@@ -16,15 +16,14 @@ prompts:
     required: false
   - key: header_value
     type: secret
-    env: OTEL_AUTH_HEADER_VALUE
     title: Auth header value
     when: "header_name != "
     required: false
 
 fragments:
   local:
-    modules:
-      observability: false
+    observability:
+      mode: off
     otel:
       endpoint: "[[.Prompt.endpoint]]"
       "[[if .Prompt.header_name]]headers[[end]]":

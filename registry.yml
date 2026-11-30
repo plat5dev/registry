@@ -16,7 +16,7 @@ entries:
   - id: saas
     type: preset
     description: organization -> project, default-deny projects
-    tags: [saas, rbac]
+    tags: [default, saas, rbac]
     versions:
       - version: 1.0.0
         cli: ">=0.18.0"
@@ -31,20 +31,11 @@ entries:
         cli: ">=0.18.0"
         path: preset/enterprise
 
-  - id: public
-    type: preset
-    description: organization -> project (public routes and edge-proxy subdomains)
-    tags: [public]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        path: preset/public
-
   # --- IdPs (customer & operator planes) ---
   - id: plat5-auth
     type: idp
     description: Plat5 Auth (local dev IdP with seeded dev users)
-    tags: [local, dev, oidc]
+    tags: [default, local, dev, oidc]
     versions:
       - version: 1.0.0
         cli: ">=0.18.0"
@@ -90,7 +81,7 @@ entries:
   - id: plat5-rbac
     type: authorizer
     description: Plat5 built-in hierarchical RBAC
-    tags: [rbac, builtin]
+    tags: [default, rbac, built-in]
     versions:
       - version: 1.0.0
         cli: ">=0.18.0"
@@ -163,7 +154,7 @@ entries:
   - id: bun-effect-tasks-api
     type: service
     description: Bun + Effect tasks & profile reference API (pairs with solid-customer-console)
-    tags: [bun, effect, typescript, tasks, reference]
+    tags: [default, bun, effect, typescript, tasks, reference]
     versions:
       - version: 1.0.0
         cli: ">=0.18.0"
@@ -190,7 +181,7 @@ entries:
   # --- Consoles (indexed from plat5dev/templates) ---
   - id: solid-customer-console
     type: customer-console
-    description: Vite + Solid 2 console for your customers
+    description: Vite + Solid 2 + TanStack console for your customers (sign-in, orgs, projects, members, keys)
     tags: [solid, vite, frontend]
     versions:
       - version: 1.0.0
@@ -199,7 +190,7 @@ entries:
 
   - id: solid-operator-console
     type: operator-console
-    description: Vite + Solid 2 console for your operators
+    description: Vite + Solid 2 + TanStack console for your operators (tree, users, tasks, audit)
     tags: [solid, vite, operator]
     versions:
       - version: 1.0.0
@@ -210,7 +201,7 @@ entries:
   - id: local-lgtm
     type: observability
     description: Local Grafana LGTM stack (Loki, Tempo, Prometheus) + Alloy
-    tags: [grafana, otel, local]
+    tags: [default, grafana, otel, local]
     versions:
       - version: 1.0.0
         cli: ">=0.18.0"
@@ -257,7 +248,7 @@ entries:
   - id: quickstart
     type: recipe
     description: SaaS hierarchy + Bun/Effect API + Solid consoles + local Auth & LGTM
-    tags: [starter, saas]
+    tags: [default, starter, saas]
     versions:
       - version: 1.0.0
         cli: ">=0.18.0"
@@ -274,8 +265,8 @@ entries:
 
   - id: enterprise-sso
     type: recipe
-    description: Enterprise 3-level hierarchy + Cerbos AuthZEN + Go Fiber API + GitHub Actions + overlays
-    tags: [enterprise, authzen]
+    description: Enterprise 3-level hierarchy + Keycloak SSO + Go Fiber API + GitHub Actions + overlays
+    tags: [enterprise, sso, oidc]
     versions:
       - version: 1.0.0
         cli: ">=0.18.0"

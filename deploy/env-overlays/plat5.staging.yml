@@ -5,3 +5,6 @@ services:
     url: http://identity.staging.internal:3000
   audit:
     url: http://audit.staging.internal:3002
+[[range .Services]]  [[.]]:
+    url: http://[[.]].staging.internal:3000
+[[end]]

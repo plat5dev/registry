@@ -11,7 +11,11 @@ types:
     permissions:
       organization_read: member | admin
       organization_write: admin
+      organization_delete: admin
+      organization_bindings_read: member | admin
+      organization_bindings_write: admin
       project_create: admin
+      audit_read: admin
 
   project:
     relations:
@@ -21,3 +25,31 @@ types:
     permissions:
       project_read: viewer | editor | parent->admin
       project_write: editor | parent->admin
+      project_delete: parent->admin
+      project_bindings_read: viewer | editor | parent->admin
+      project_bindings_write: editor | parent->admin
+      environment_create: editor | parent->admin
+      audit_read: editor | parent->admin
+
+  environment:
+    relations:
+      parent: project
+      editor: member
+      viewer: member
+    permissions:
+      environment_read: viewer | editor | parent->editor | parent->parent->admin
+      environment_write: editor | parent->editor | parent->parent->admin
+      environment_delete: parent->parent->admin
+      environment_bindings_read: viewer | editor | parent->editor | parent->parent->admin
+      environment_bindings_write: editor | parent->editor | parent->parent->admin
+      audit_read: editor | parent->editor | parent->parent->admin
+
+  operator: {}
+
+  service:
+    relations:
+      admin: operator
+      viewer: operator
+    permissions:
+      read: viewer | admin
+      write: admin

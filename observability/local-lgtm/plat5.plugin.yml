@@ -6,7 +6,5 @@ cli: ">=0.18.0"
 
 fragments:
   local:
-    modules:
-      observability: true
     observability:
       mode: local

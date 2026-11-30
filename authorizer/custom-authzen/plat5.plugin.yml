@@ -4,6 +4,9 @@ type: authorizer
 description: Bring your own OpenID AuthZEN 1.0 PDP endpoint
 cli: ">=0.18.0"
 
+capabilities:
+  permission_separator: "[[.Prompt.separator]]"
+
 prompts:
   - key: url
     type: input
@@ -21,7 +24,6 @@ prompts:
       - { label: "-  (hyphen, e.g. project-read)", value: "-" }
   - key: token
     type: secret
-    env: PLAT5_AUTHORIZER_TOKEN
     title: Bearer token for PDP (optional)
     required: false
 
@@ -31,11 +33,7 @@ fragments:
     creator_role: null
     custom_roles: null
     authorizer:
-      url: "[[.Prompt.url]]"
-      timeout: 2s
-      cache_ttl: 5s
-      negative_cache_ttl: 2s
-      "[[if .Prompt.token]]token_env[[end]]": PLAT5_AUTHORIZER_TOKEN
+      mode: authzen
   operator:
     authorizer:
       mode: authzen
@@ -43,6 +41,12 @@ fragments:
       timeout: 2s
       "[[if .Prompt.token]]token_env[[end]]": PLAT5_AUTHORIZER_TOKEN
   local:
+    authorizer:
+      url: "[[.Prompt.url]]"
+      timeout: 2s
+      cache_ttl: 5s
+      negative_cache_ttl: 2s
+      "[[if .Prompt.token]]token[[end]]": "${PLAT5_AUTHORIZER_TOKEN}"
     routes:
       permission_separator: "[[.Prompt.separator]]"
   env:
