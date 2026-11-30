@@ -11,11 +11,10 @@ capabilities:
 target: authorizer
 fragments:
   plat5:
-    roles: null
-    creator_role: null
     custom_roles: null
     authorizer:
       mode: authzen
+      roles_property: cerbos.roles
   operator:
     authorizer:
       mode: authzen

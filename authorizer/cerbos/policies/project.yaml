@@ -10,12 +10,13 @@ resourcePolicy:
         - "project:read"
         - "project:write"
         - "environment:read"
-        - "environment:create"
+        - "environment:write"
         - "audit:read"
       effect: EFFECT_ALLOW
-      roles: ["member", "editor"]
+      roles: ["developer", "editor"]
     - actions:
         - "project:read"
         - "environment:read"
+        - "audit:read"
       effect: EFFECT_ALLOW
       roles: ["viewer"]

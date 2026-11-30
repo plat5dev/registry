@@ -8,11 +8,18 @@ resourcePolicy:
       roles: ["admin", "owner"]
     - actions:
         - "organization:read"
+      effect: EFFECT_ALLOW
+      roles: ["member"]
+    - actions:
+        - "organization:read"
+        - "project:read"
+        - "project:write"
+        - "audit:read"
+      effect: EFFECT_ALLOW
+      roles: ["developer", "editor"]
+    - actions:
+        - "organization:read"
         - "project:read"
         - "audit:read"
       effect: EFFECT_ALLOW
-      roles: ["member", "editor", "viewer"]
-    - actions:
-        - "project:create"
-      effect: EFFECT_ALLOW
-      roles: ["member", "editor"]
+      roles: ["viewer"]
