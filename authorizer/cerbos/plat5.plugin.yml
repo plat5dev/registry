@@ -6,7 +6,7 @@ cli: ">=0.18.0"
 
 capabilities:
   permission_separator: ":"
-  authz_style: abac
+  authorizer_style: abac
 
 target: authorizer
 fragments:

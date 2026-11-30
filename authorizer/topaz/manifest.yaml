@@ -2,12 +2,12 @@ model:
   version: 3
 
 types:
-  user: {}
+  member: {}
 
   organization:
     relations:
-      admin: user
-      member: user
+      admin: member
+      member: member
     permissions:
       organization_read: member | admin
       organization_write: admin
@@ -16,8 +16,8 @@ types:
   project:
     relations:
       parent: organization
-      editor: user
-      viewer: user
+      editor: member
+      viewer: member
     permissions:
       project_read: viewer | editor | parent->admin
       project_write: editor | parent->admin

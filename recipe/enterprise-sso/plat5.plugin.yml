@@ -6,9 +6,9 @@ cli: ">=0.18.0"
 
 recipe:
   preset: enterprise
-  auth: plat5-auth
-  authz: cerbos
-  operator-authz: cerbos
+  idp: plat5-auth
+  authorizer: cerbos
+  operator-authorizer: cerbos
   service: [go-fiber-tasks-api]
   customer-console: solid-customer-console
   operator-console: solid-operator-console

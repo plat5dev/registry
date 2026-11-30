@@ -6,4 +6,4 @@ cli: ">=0.18.0"
 
 capabilities:
   permission_separator: ":"
-  authz_style: rbac
+  authorizer_style: rbac
