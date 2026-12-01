@@ -2,13 +2,12 @@ schema: 1
 name: cerbos
 type: authorizer
 description: Cerbos ABAC/RBAC policy engine (OpenID AuthZEN 1.0)
-cli: ">=0.18.0"
+cli: ">=0.20.0"
 
 capabilities:
   permission_separator: ":"
   authorizer_style: abac
 
-target: authorizer
 fragments:
   plat5:
     custom_roles: null

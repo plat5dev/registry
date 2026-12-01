@@ -2,7 +2,7 @@ schema: 1
 name: custom-otlp
 type: observability
 description: Send OTLP directly to any collector (Honeycomb, Axiom, Datadog, …)
-cli: ">=0.18.0"
+cli: ">=0.20.0"
 
 prompts:
   - key: endpoint
@@ -26,7 +26,7 @@ fragments:
       mode: off
     otel:
       endpoint: "[[.Prompt.endpoint]]"
-      "[[if .Prompt.header_name]]headers[[end]]":
+      "[[if and .Prompt.header_name .Prompt.header_value]]headers[[end]]":
         "[[.Prompt.header_name]]": "${OTEL_AUTH_HEADER_VALUE}"
   env:
     - name: OTEL_AUTH_HEADER_VALUE

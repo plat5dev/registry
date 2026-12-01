@@ -44,6 +44,14 @@ types:
       environment_bindings_write: editor | parent->editor | parent->parent->admin
       audit_read: editor | parent->editor | parent->parent->admin
 
+  # Operator gateway AuthZEN payloads send subject.type="operator",
+  # action.name="<HTTP_METHOD>" (GET, HEAD, POST, PUT, PATCH, DELETE), and
+  # resource.type="service" (unscoped) or "<leaf_kind>" (node-scoped).
+  # Topaz Directory v3 manifests require lowercase identifiers (^[a-z][a-z0-9_.-]*$),
+  # so uppercase HTTP verbs cannot be declared directly on :9393. Pair these
+  # relations/permissions with a Topaz OPA policy on :8383 mapping HTTP verbs
+  # (GET/HEAD -> get/head, POST/PUT/PATCH/DELETE -> post/put/patch/delete) via
+  # ds.check, or use Cerbos (--operator-authorizer cerbos) for direct HTTP-verb policies.
   operator: {}
 
   service:
@@ -51,5 +59,9 @@ types:
       admin: operator
       viewer: operator
     permissions:
-      read: viewer | admin
-      write: admin
+      get: viewer | admin
+      head: viewer | admin
+      post: admin
+      put: admin
+      patch: admin
+      delete: admin

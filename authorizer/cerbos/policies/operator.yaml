@@ -1,12 +1,22 @@
+# Operator gateway AuthZEN policy for unscoped service requests (resource.type == "service").
+# Node-scoped operator requests target the resolved node's kind (e.g. organization, project)
+# with HTTP-verb actions (GET, HEAD, POST, PUT, PATCH, DELETE).
 apiVersion: api.cerbos.dev/v1
 resourcePolicy:
   version: "default"
-  resource: "operator"
+  resource: "service"
   rules:
-    - actions: ["*"]
+    - actions:
+        - "GET"
+        - "HEAD"
+        - "POST"
+        - "PUT"
+        - "PATCH"
+        - "DELETE"
       effect: EFFECT_ALLOW
       roles: ["operator", "support-admin", "admin"]
     - actions:
         - "GET"
+        - "HEAD"
       effect: EFFECT_ALLOW
       roles: ["support-readonly"]

@@ -2,7 +2,7 @@ schema: 1
 name: grafana-cloud
 type: observability
 description: Grafana Cloud via local Alloy OTLP collector
-cli: ">=0.18.0"
+cli: ">=0.20.0"
 
 prompts:
   - key: otlp_endpoint

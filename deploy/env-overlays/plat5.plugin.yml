@@ -2,7 +2,7 @@ schema: 1
 name: env-overlays
 type: deploy
 description: Environment overlays (plat5.staging.yml and plat5.prod.yml)
-cli: ">=0.18.0"
+cli: ">=0.20.0"
 
 target: .
 render:

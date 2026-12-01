@@ -2,7 +2,7 @@ schema: 1
 name: custom-oidc
 type: idp
 description: Any RFC 9068 JWT / OIDC provider (issuer, JWKS URI, audiences)
-cli: ">=0.18.0"
+cli: ">=0.20.0"
 
 prompts:
   - key: issuer

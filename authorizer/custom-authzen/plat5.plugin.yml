@@ -2,7 +2,7 @@ schema: 1
 name: custom-authzen
 type: authorizer
 description: Bring your own OpenID AuthZEN 1.0 PDP endpoint
-cli: ">=0.18.0"
+cli: ">=0.20.0"
 
 capabilities:
   permission_separator: "[[.Prompt.separator]]"
@@ -34,12 +34,13 @@ fragments:
     custom_roles: null
     authorizer:
       mode: authzen
+      roles_property: null
   operator:
     authorizer:
       mode: authzen
       url: "[[.Prompt.url]]"
       timeout: 2s
-      "[[if .Prompt.token]]token_env[[end]]": PLAT5_AUTHORIZER_TOKEN
+      "[[if .Prompt.token]]token_env[[end]]": "[[if eq .Slot \"operator-authorizer\"]]OPERATOR_AUTHORIZER_TOKEN[[else]]PLAT5_AUTHORIZER_TOKEN[[end]]"
   local:
     authorizer:
       url: "[[.Prompt.url]]"
@@ -50,7 +51,7 @@ fragments:
     routes:
       permission_separator: "[[.Prompt.separator]]"
   env:
-    - name: PLAT5_AUTHORIZER_TOKEN
+    - name: "[[if eq .Slot \"operator-authorizer\"]]OPERATOR_AUTHORIZER_TOKEN[[else]]PLAT5_AUTHORIZER_TOKEN[[end]]"
       value: "[[.Prompt.token]]"
       secret: true
   gitignore:

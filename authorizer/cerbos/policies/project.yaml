@@ -9,6 +9,7 @@ resourcePolicy:
     - actions:
         - "project:read"
         - "project:write"
+        - "project:bindings:read"
         - "environment:read"
         - "environment:write"
         - "audit:read"

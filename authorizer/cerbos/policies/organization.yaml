@@ -14,6 +14,7 @@ resourcePolicy:
         - "organization:read"
         - "project:read"
         - "project:write"
+        - "project:bindings:read"
         - "audit:read"
       effect: EFFECT_ALLOW
       roles: ["developer", "editor"]

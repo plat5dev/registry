@@ -2,7 +2,7 @@ schema: 1
 name: topaz
 type: authorizer
 description: Topaz ReBAC directory & authorizer (OpenID AuthZEN 1.0)
-cli: ">=0.18.0"
+cli: ">=0.20.0"
 
 capabilities:
   permission_separator: "_"
@@ -15,6 +15,7 @@ fragments:
     custom_roles: null
     authorizer:
       mode: authzen
+      roles_property: null
   operator:
     authorizer:
       mode: authzen

@@ -10,7 +10,7 @@ entries:
     tags: [default, local, dev, oidc]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: idp/plat5-auth
 
   - id: auth0
@@ -19,7 +19,7 @@ entries:
     tags: [oidc, saas]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: idp/auth0
 
   - id: okta
@@ -28,7 +28,7 @@ entries:
     tags: [oidc, enterprise, sso]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: idp/okta
 
   - id: keycloak
@@ -37,7 +37,7 @@ entries:
     tags: [oidc, local, enterprise]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: idp/keycloak
 
   - id: custom-oidc
@@ -46,7 +46,7 @@ entries:
     tags: [oidc, jwt]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: idp/custom-oidc
 
   # --- Integrations: Authorizers (customer & operator planes) ---
@@ -56,7 +56,7 @@ entries:
     tags: [default, rbac, built-in]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: authorizer/plat5-rbac
 
   - id: cerbos
@@ -65,7 +65,7 @@ entries:
     tags: [authzen, abac, rbac]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: authorizer/cerbos
 
   - id: topaz
@@ -74,7 +74,7 @@ entries:
     tags: [authzen, rebac]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: authorizer/topaz
 
   - id: custom-authzen
@@ -83,7 +83,7 @@ entries:
     tags: [authzen, pdp]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: authorizer/custom-authzen
 
   # --- Integrations: Observability ---
@@ -93,7 +93,7 @@ entries:
     tags: [default, grafana, otel, local]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: observability/local-lgtm
 
   - id: grafana-cloud
@@ -102,7 +102,7 @@ entries:
     tags: [grafana, otel, cloud]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: observability/grafana-cloud
 
   - id: custom-otlp
@@ -111,7 +111,7 @@ entries:
     tags: [otel, otlp]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: observability/custom-otlp
 
   # --- Integrations: CI & Deploy ---
@@ -121,7 +121,7 @@ entries:
     tags: [github, ci, oidc]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: ci/github-actions
 
   - id: env-overlays
@@ -130,7 +130,7 @@ entries:
     tags: [overlays, deploy]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         path: deploy/env-overlays
 
   # --- Templates: Application Services (indexed from plat5dev/templates) ---
@@ -140,7 +140,7 @@ entries:
     tags: [default, go, fiber, starter]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         source: plat5dev/templates//services/go-fiber-service@master
 
   - id: bun-effect-service
@@ -149,7 +149,7 @@ entries:
     tags: [bun, effect, typescript, starter]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         source: plat5dev/templates//services/bun-effect-service@master
 
   - id: node-fastify-service
@@ -158,7 +158,7 @@ entries:
     tags: [node, fastify, typescript, starter]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         source: plat5dev/templates//services/node-fastify-service@master
 
   # --- Templates: Consoles (indexed from plat5dev/templates) ---
@@ -168,7 +168,7 @@ entries:
     tags: [solid, vite, frontend]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         source: plat5dev/templates//consoles/solid-customer-console@master
 
   - id: solid-operator-console
@@ -177,7 +177,7 @@ entries:
     tags: [solid, vite, operator]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         source: plat5dev/templates//consoles/solid-operator-console@master
 
   # --- Standalone Examples (indexed from plat5dev/templates) ---
@@ -187,7 +187,7 @@ entries:
     tags: [default, saas, go, solid]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         source: plat5dev/templates//examples/tasks-saas@master
 
   - id: topaz-documents
@@ -196,7 +196,7 @@ entries:
     tags: [topaz, rebac, authzen, go]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         source: plat5dev/templates//examples/topaz-documents@master
 
   - id: enterprise-sso
@@ -205,5 +205,5 @@ entries:
     tags: [enterprise, sso, keycloak, oidc]
     versions:
       - version: 1.0.0
-        cli: ">=0.18.0"
+        cli: ">=0.20.0"
         source: plat5dev/templates//examples/enterprise-sso@master
