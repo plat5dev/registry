@@ -1,37 +1,9 @@
 schema: 1
 name: plat5
-description: Official Plat5 plugin registry
+description: Official Plat5 registry of integrations, templates, and standalone examples
 
 entries:
-  # --- Presets ---
-  - id: minimal
-    type: preset
-    description: One kind (organization), admin and member roles
-    tags: [starter, rbac]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        path: preset/minimal
-
-  - id: saas
-    type: preset
-    description: organization -> project, default-deny projects
-    tags: [default, saas, rbac]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        path: preset/saas
-
-  - id: enterprise
-    type: preset
-    description: organization -> project -> environment, custom roles, tiered rate limits, SSO policy claims
-    tags: [enterprise, sso, rbac]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        path: preset/enterprise
-
-  # --- IdPs (customer & operator planes) ---
+  # --- Integrations: IdPs (customer & operator planes) ---
   - id: plat5-auth
     type: idp
     description: Plat5 Auth (local dev IdP with seeded dev users)
@@ -77,7 +49,7 @@ entries:
         cli: ">=0.18.0"
         path: idp/custom-oidc
 
-  # --- Authorizers (customer & operator planes) ---
+  # --- Integrations: Authorizers (customer & operator planes) ---
   - id: plat5-rbac
     type: authorizer
     description: Plat5 built-in hierarchical RBAC
@@ -114,90 +86,7 @@ entries:
         cli: ">=0.18.0"
         path: authorizer/custom-authzen
 
-  # --- Application Services (indexed from plat5dev/templates) ---
-  - id: go-fiber-service
-    type: service
-    description: Bare Go + Fiber domain service mounted at /<name> (use --as <name>)
-    tags: [go, fiber, starter, bare]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        source: plat5dev/templates//services/go-fiber-service@master
-
-  - id: bun-effect-service
-    type: service
-    description: Bare Bun + Effect domain service mounted at /<name> (use --as <name>)
-    tags: [bun, effect, typescript, starter, bare]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        source: plat5dev/templates//services/bun-effect-service@master
-
-  - id: node-fastify-service
-    type: service
-    description: Bare Node + Fastify domain service mounted at /<name> (use --as <name>)
-    tags: [node, fastify, typescript, starter, bare]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        source: plat5dev/templates//services/node-fastify-service@master
-
-  - id: go-fiber-tasks-api
-    type: service
-    description: Go + Fiber tasks & profile reference API (pairs with solid-customer-console)
-    tags: [go, fiber, tasks, reference]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        source: plat5dev/templates//services/go-fiber-tasks-api@master
-
-  - id: bun-effect-tasks-api
-    type: service
-    description: Bun + Effect tasks & profile reference API (pairs with solid-customer-console)
-    tags: [default, bun, effect, typescript, tasks, reference]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        source: plat5dev/templates//services/bun-effect-tasks-api@master
-
-  - id: node-fastify-tasks-api
-    type: service
-    description: Node + Fastify tasks & profile reference API (pairs with solid-customer-console)
-    tags: [node, fastify, typescript, tasks, reference]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        source: plat5dev/templates//services/node-fastify-tasks-api@master
-
-  - id: go-topaz-documents-api
-    type: service
-    description: Go + Fiber documents & sharing API using Topaz Directory v3 ReBAC (AuthZEN 1.0)
-    tags: [go, fiber, topaz, documents, rebac]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        source: plat5dev/templates//services/go-topaz-documents-api@master
-
-  # --- Consoles (indexed from plat5dev/templates) ---
-  - id: solid-customer-console
-    type: customer-console
-    description: Vite + Solid 2 + TanStack console for your customers (sign-in, orgs, projects, members, keys)
-    tags: [solid, vite, frontend]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        source: plat5dev/templates//consoles/solid-customer-console@master
-
-  - id: solid-operator-console
-    type: operator-console
-    description: Vite + Solid 2 + TanStack console for your operators (tree, users, tasks, audit)
-    tags: [solid, vite, operator]
-    versions:
-      - version: 1.0.0
-        cli: ">=0.18.0"
-        source: plat5dev/templates//consoles/solid-operator-console@master
-
-  # --- Observability ---
+  # --- Integrations: Observability ---
   - id: local-lgtm
     type: observability
     description: Local Grafana LGTM stack (Loki, Tempo, Prometheus) + Alloy
@@ -225,7 +114,7 @@ entries:
         cli: ">=0.18.0"
         path: observability/custom-otlp
 
-  # --- CI & Deploy ---
+  # --- Integrations: CI & Deploy ---
   - id: github-actions
     type: ci
     description: GitHub Actions (validate/plan on PR, OIDC apply on merge, Docker build)
@@ -244,30 +133,77 @@ entries:
         cli: ">=0.18.0"
         path: deploy/env-overlays
 
-  # --- Recipes ---
-  - id: quickstart
-    type: recipe
-    description: SaaS hierarchy + Bun/Effect API + Solid consoles + local Auth & LGTM
-    tags: [default, starter, saas]
+  # --- Templates: Application Services (indexed from plat5dev/templates) ---
+  - id: go-fiber-service
+    type: service
+    description: Bare Go + Fiber domain service mounted at /<name> (use --as <name>)
+    tags: [default, go, fiber, starter]
     versions:
       - version: 1.0.0
         cli: ">=0.18.0"
-        path: recipe/quickstart
+        source: plat5dev/templates//services/go-fiber-service@master
 
-  - id: b2b-saas
-    type: recipe
-    description: SaaS hierarchy + Go Fiber API + Solid consoles + GitHub Actions + env overlays
-    tags: [saas, go]
+  - id: bun-effect-service
+    type: service
+    description: Bare Bun + Effect domain service mounted at /<name> (use --as <name>)
+    tags: [bun, effect, typescript, starter]
     versions:
       - version: 1.0.0
         cli: ">=0.18.0"
-        path: recipe/b2b-saas
+        source: plat5dev/templates//services/bun-effect-service@master
+
+  - id: node-fastify-service
+    type: service
+    description: Bare Node + Fastify domain service mounted at /<name> (use --as <name>)
+    tags: [node, fastify, typescript, starter]
+    versions:
+      - version: 1.0.0
+        cli: ">=0.18.0"
+        source: plat5dev/templates//services/node-fastify-service@master
+
+  # --- Templates: Consoles (indexed from plat5dev/templates) ---
+  - id: solid-customer-console
+    type: customer-console
+    description: Vite + Solid 2 + TanStack starter console for your customers (sign-in, hierarchy, members, keys, audit)
+    tags: [solid, vite, frontend]
+    versions:
+      - version: 1.0.0
+        cli: ">=0.18.0"
+        source: plat5dev/templates//consoles/solid-customer-console@master
+
+  - id: solid-operator-console
+    type: operator-console
+    description: Vite + Solid 2 + TanStack starter console for your operators (nodes, members, bindings, audit)
+    tags: [solid, vite, operator]
+    versions:
+      - version: 1.0.0
+        cli: ">=0.18.0"
+        source: plat5dev/templates//consoles/solid-operator-console@master
+
+  # --- Standalone Examples (indexed from plat5dev/templates) ---
+  - id: tasks-saas
+    type: example
+    description: Complete B2B SaaS tasks & profile demo with Go Fiber API, customer console (+ /learn), and operator console
+    tags: [default, saas, go, solid]
+    versions:
+      - version: 1.0.0
+        cli: ">=0.18.0"
+        source: plat5dev/templates//examples/tasks-saas@master
+
+  - id: topaz-documents
+    type: example
+    description: Record-level ReBAC document sharing demo with Topaz Directory v3 (OpenID AuthZEN 1.0)
+    tags: [topaz, rebac, authzen, go]
+    versions:
+      - version: 1.0.0
+        cli: ">=0.18.0"
+        source: plat5dev/templates//examples/topaz-documents@master
 
   - id: enterprise-sso
-    type: recipe
-    description: Enterprise 3-level hierarchy + Keycloak SSO + Go Fiber API + GitHub Actions + overlays
-    tags: [enterprise, sso, oidc]
+    type: example
+    description: 3-level hierarchy (org -> project -> env), custom roles, SSO policy claims, tiered rate limits, Keycloak, and CI
+    tags: [enterprise, sso, keycloak, oidc]
     versions:
       - version: 1.0.0
         cli: ">=0.18.0"
-        path: recipe/enterprise-sso
+        source: plat5dev/templates//examples/enterprise-sso@master
