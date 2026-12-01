@@ -20,3 +20,19 @@ resourcePolicy:
         - "audit:read"
       effect: EFFECT_ALLOW
       roles: ["viewer"]
+    # Operator gateway node-scoped requests (subject.type == "operator", lowercase HTTP-verb actions;
+    # "admin" is already covered by the wildcard rule above).
+    - actions:
+        - "get"
+        - "head"
+        - "post"
+        - "put"
+        - "patch"
+        - "delete"
+      effect: EFFECT_ALLOW
+      roles: ["operator", "support-admin"]
+    - actions:
+        - "get"
+        - "head"
+      effect: EFFECT_ALLOW
+      roles: ["support-readonly"]

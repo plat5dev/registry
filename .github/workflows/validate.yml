@@ -14,7 +14,11 @@ jobs:
         run: curl -fsSL https://plat5.com/install.sh | sh
       - name: Validate registry.yml, inline manifests, and sample assemblies
         run: plat5 registry validate .
-      - name: Live remote init smoke test (quickstart recipe)
+      - name: Live remote init smoke test (tasks-saas example)
         run: |
-          plat5 init /tmp/plat5-smoke --registry . --recipe quickstart -y
-          cd /tmp/plat5-smoke && plat5 validate
+          plat5 init /tmp/plat5-smoke-example --registry . --example tasks-saas -y
+          cd /tmp/plat5-smoke-example && plat5 validate
+      - name: Live remote init smoke test (adaptive blueprint)
+        run: |
+          plat5 init /tmp/plat5-smoke-adaptive --registry . --service go-fiber-service -y
+          cd /tmp/plat5-smoke-adaptive && plat5 validate
