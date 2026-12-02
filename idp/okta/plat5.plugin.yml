@@ -2,7 +2,7 @@ schema: 1
 name: okta
 type: idp
 description: Okta Workforce / Customer OIDC
-cli: ">=0.20.0"
+cli: ">=0.21.0"
 
 prompts:
   - key: issuer

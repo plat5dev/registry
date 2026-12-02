@@ -2,7 +2,7 @@ schema: 1
 name: github-actions
 type: ci
 description: GitHub Actions (validate/plan on PR, OIDC apply on merge, Docker build)
-cli: ">=0.20.0"
+cli: ">=0.21.0"
 
 target: .
 prompts:

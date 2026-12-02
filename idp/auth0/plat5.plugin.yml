@@ -2,7 +2,7 @@ schema: 1
 name: auth0
 type: idp
 description: Auth0 OIDC / OAuth 2.0
-cli: ">=0.20.0"
+cli: ">=0.21.0"
 
 prompts:
   - key: domain

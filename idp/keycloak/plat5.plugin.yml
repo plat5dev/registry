@@ -2,7 +2,7 @@ schema: 1
 name: keycloak
 type: idp
 description: Local Keycloak Docker container (enterprise OIDC/SAML testing)
-cli: ">=0.20.0"
+cli: ">=0.21.0"
 
 render:
   - docker-compose.yml

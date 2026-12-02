@@ -2,7 +2,7 @@ schema: 1
 name: local-lgtm
 type: observability
 description: Local Grafana LGTM stack (Loki, Tempo, Prometheus) + Alloy
-cli: ">=0.20.0"
+cli: ">=0.21.0"
 
 fragments:
   local:

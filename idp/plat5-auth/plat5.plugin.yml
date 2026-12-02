@@ -2,7 +2,7 @@ schema: 1
 name: plat5-auth
 type: idp
 description: Plat5 Auth (local dev IdP with seeded dev users)
-cli: ">=0.20.0"
+cli: ">=0.21.0"
 
 capabilities:
   dev_seed: true

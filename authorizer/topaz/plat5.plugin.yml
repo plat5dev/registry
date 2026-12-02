@@ -2,7 +2,7 @@ schema: 1
 name: topaz
 type: authorizer
 description: Topaz ReBAC directory & authorizer (OpenID AuthZEN 1.0)
-cli: ">=0.20.0"
+cli: ">=0.21.0"
 
 capabilities:
   permission_separator: "_"

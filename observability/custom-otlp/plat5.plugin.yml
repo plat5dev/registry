@@ -2,7 +2,7 @@ schema: 1
 name: custom-otlp
 type: observability
 description: Send OTLP directly to any collector (Honeycomb, Axiom, Datadog, …)
-cli: ">=0.20.0"
+cli: ">=0.21.0"
 
 prompts:
   - key: endpoint
