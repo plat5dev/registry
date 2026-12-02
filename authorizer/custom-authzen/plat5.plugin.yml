@@ -29,29 +29,27 @@ prompts:
 
 fragments:
   plat5:
+    permission_separator: "[[.Prompt.separator]]"
     roles: null
     creator_role: null
     custom_roles: null
     authorizer:
       mode: authzen
       roles_property: null
+      require_roles: null
   operator:
     authorizer:
       mode: authzen
-      url: "[[.Prompt.url]]"
-      timeout: 2s
-      "[[if .Prompt.token]]token_env[[end]]": "[[if eq .Slot \"operator-authorizer\"]]OPERATOR_AUTHORIZER_TOKEN[[else]]PLAT5_AUTHORIZER_TOKEN[[end]]"
-  local:
-    authorizer:
-      url: "[[.Prompt.url]]"
-      timeout: 2s
-      cache_ttl: 5s
-      negative_cache_ttl: 2s
-      "[[if .Prompt.token]]token[[end]]": "${PLAT5_AUTHORIZER_TOKEN}"
-    routes:
-      permission_separator: "[[.Prompt.separator]]"
   env:
-    - name: "[[if eq .Slot \"operator-authorizer\"]]OPERATOR_AUTHORIZER_TOKEN[[else]]PLAT5_AUTHORIZER_TOKEN[[end]]"
+    - name: '[[if eq .Slot "operator-authorizer"]]OPERATOR_AUTHORIZER_URL[[else]]AUTHORIZER_URL[[end]]'
+      value: "[[.Prompt.url]]"
+    - name: '[[if eq .Slot "operator-authorizer"]]OPERATOR_AUTHORIZER_TIMEOUT[[else]]AUTHORIZER_TIMEOUT[[end]]'
+      value: 2s
+    - name: '[[if ne .Slot "operator-authorizer"]]AUTHORIZER_CACHE_TTL[[end]]'
+      value: 5s
+    - name: '[[if ne .Slot "operator-authorizer"]]AUTHORIZER_NEGATIVE_CACHE_TTL[[end]]'
+      value: 2s
+    - name: '[[if eq .Slot "operator-authorizer"]]OPERATOR_AUTHORIZER_TOKEN[[else]]AUTHORIZER_TOKEN[[end]]'
       value: "[[.Prompt.token]]"
       secret: true
   gitignore:

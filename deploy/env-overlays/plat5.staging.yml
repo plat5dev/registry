@@ -1,10 +1,10 @@
 # Staging overlay for [[.ProjectID]].
 # Usage: plat5 plan -f plat5.yml -f plat5.staging.yml
-services:
-  identity:
-    url: http://identity.staging.internal:3000
-  audit:
-    url: http://audit.staging.internal:3002
+identity:
+  url: http://identity.staging.internal:3000
+audit:
+  url: http://audit.staging.internal:3002
+[[if .Services]]services:
 [[range .Services]]  [[.]]:
     url: http://[[.]].staging.internal:3000
-[[end]]
+[[end]][[end]]

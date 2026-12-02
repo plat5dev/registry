@@ -7,19 +7,20 @@ cli: ">=0.20.0"
 render:
   - docker-compose.yml
   - realm-export.json
+  - idp.yml
+  - operator-idp.yml
 
 fragments:
   local:
     modules:
       auth: false
-    idp:
-      issuer: "http://localhost:8080/realms/[[.ProjectID]]"
-      jwks_uri: "http://keycloak:8080/realms/[[.ProjectID]]/protocol/openid-connect/certs"
-      audiences: ['[[if eq .Slot "operator-idp"]]operator-console[[else]]plat5[[end]]']
-      client_id: '[[if eq .Slot "operator-idp"]]operator-console[[else]]plat5[[end]]'
-      subject_claim: sub
-      name_claims: [name, preferred_username]
+    idp_config: '[[if eq .Slot "operator-idp"]]./[[.TargetDir]]/operator-idp.yml[[else]]./[[.TargetDir]]/idp.yml[[end]]'
   infra_compose: docker-compose.yml
+  env:
+    - name: '[[if eq .Slot "operator-idp"]]PLAT5_OPERATOR_CLIENT_ID[[else]]PLAT5_AUTH_CLIENT_ID[[end]]'
+      value: '[[if eq .Slot "operator-idp"]]operator-console[[else]]plat5[[end]]'
+  gitignore:
+    - ".env.local"
 
 next:
   - "Keycloak admin console: http://localhost:8080 (admin / admin), realm [[.ProjectID]]"

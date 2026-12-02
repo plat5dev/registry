@@ -1,0 +1,7 @@
+issuers:
+  - name: okta
+    issuer: '[[trimSuffix .Prompt.issuer "/"]]'
+    jwks_uri: '[[trimSuffix .Prompt.issuer "/"]]/v1/keys'
+    audiences: ["[[.Prompt.audience]]"]
+    subject_claim: sub
+    name_claims: [name, preferred_username]

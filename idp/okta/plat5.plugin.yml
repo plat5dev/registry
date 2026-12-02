@@ -25,17 +25,19 @@ verify:
   expect_status: 200
   label: Verifying Okta JWKS endpoint
 
+render:
+  - idp.yml
+
 fragments:
   local:
     modules:
       auth: false
-    idp:
-      issuer: "[[trimSuffix .Prompt.issuer \"/\"]]"
-      jwks_uri: "[[trimSuffix .Prompt.issuer \"/\"]]/v1/keys"
-      audiences: ["[[.Prompt.audience]]"]
-      client_id: "[[.Prompt.client_id]]"
-      subject_claim: sub
-      name_claims: [name, preferred_username]
+    idp_config: "./[[.TargetDir]]/idp.yml"
+  env:
+    - name: '[[if eq .Slot "operator-idp"]]PLAT5_OPERATOR_CLIENT_ID[[else]]PLAT5_AUTH_CLIENT_ID[[end]]'
+      value: "[[.Prompt.client_id]]"
+  gitignore:
+    - ".env.local"
 
 next:
   - "In Okta → Application Settings, add the console origin + /callback as a Sign-in redirect URI"

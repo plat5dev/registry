@@ -1,0 +1,6 @@
+issuers:
+  - name: oidc
+    issuer: "[[.Prompt.issuer]]"
+    jwks_uri: "[[.Prompt.jwks_uri]]"
+    audiences: ["[[.Prompt.audience]]"]
+    subject_claim: "[[.Prompt.subject_claim]]"

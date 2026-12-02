@@ -1,10 +1,10 @@
 # Production overlay for [[.ProjectID]].
 # Usage: plat5 apply -f plat5.yml -f plat5.prod.yml
-services:
-  identity:
-    url: http://identity.prod.internal:3000
-  audit:
-    url: http://audit.prod.internal:3002
+identity:
+  url: http://identity.prod.internal:3000
+audit:
+  url: http://audit.prod.internal:3002
+[[if .Services]]services:
 [[range .Services]]  [[.]]:
     url: http://[[.]].prod.internal:3000
-[[end]]
+[[end]][[end]]

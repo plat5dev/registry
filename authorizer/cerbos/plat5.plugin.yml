@@ -10,22 +10,27 @@ capabilities:
 
 fragments:
   plat5:
+    permission_separator: null
     custom_roles: null
     authorizer:
       mode: authzen
       roles_property: cerbos.roles
+      require_roles: true
   operator:
     authorizer:
       mode: authzen
-      url: http://cerbos:3592
-      timeout: 2s
-  local:
-    authorizer:
-      url: http://cerbos:3592
-      timeout: 2s
-      cache_ttl: 5s
-      negative_cache_ttl: 2s
   infra_compose: docker-compose.yml
+  env:
+    - name: '[[if eq .Slot "operator-authorizer"]]OPERATOR_AUTHORIZER_URL[[else]]AUTHORIZER_URL[[end]]'
+      value: http://cerbos:3592
+    - name: '[[if eq .Slot "operator-authorizer"]]OPERATOR_AUTHORIZER_TIMEOUT[[else]]AUTHORIZER_TIMEOUT[[end]]'
+      value: 2s
+    - name: '[[if ne .Slot "operator-authorizer"]]AUTHORIZER_CACHE_TTL[[end]]'
+      value: 5s
+    - name: '[[if ne .Slot "operator-authorizer"]]AUTHORIZER_NEGATIVE_CACHE_TTL[[end]]'
+      value: 2s
+  gitignore:
+    - ".env.local"
 
 next:
   - "Customize Cerbos policies in authorizer/policies/ (reloads automatically)"

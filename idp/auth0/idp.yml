@@ -1,0 +1,7 @@
+issuers:
+  - name: auth0
+    issuer: "https://[[.Prompt.domain]]/"
+    jwks_uri: "https://[[.Prompt.domain]]/.well-known/jwks.json"
+    audiences: ["[[.Prompt.audience]]"]
+    subject_claim: sub
+    name_claims: [name, nickname]
