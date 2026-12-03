@@ -33,4 +33,4 @@ fragments:
     - ".env.local"
 
 next:
-  - "Customize Cerbos policies in authorizer/policies/ (reloads automatically)"
+  - "Customize Cerbos policies in [[.TargetDir]]/policies/ (reloads automatically)"

@@ -10,8 +10,12 @@ prompts:
     type: input
     title: Production control plane URL (optional)
     placeholder: https://cp.example.com
+    validate: http_url
     required: false
 
 render:
   - .github/workflows/plat5-config.yml
   - .github/workflows/docker.yml
+
+next:
+  - "Configure a protected GitHub Actions environment named 'production' (Settings → Environments) before enabling automated applies"

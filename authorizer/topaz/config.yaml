@@ -16,6 +16,8 @@ remote_directory:
   insecure: true
   no_tls: true
 
+# Local dev only: anonymous access on the loopback-bound compose network (matched by
+# topaz/plat5.plugin.yml and topaz-manifest). Enable TLS and authentication in production.
 auth:
   options:
     default:
@@ -31,7 +33,11 @@ api:
         listen_address: "0.0.0.0:9292"
       gateway:
         listen_address: "0.0.0.0:9393"
-        allowed_origins: ["*"]
+        allowed_origins:
+          - "http://localhost:3001"
+          - "http://localhost:5412"
+          - "http://127.0.0.1:3001"
+          - "http://127.0.0.1:5412"
         http: true
         read_timeout: 2s
         read_header_timeout: 2s
@@ -44,7 +50,11 @@ api:
         listen_address: "0.0.0.0:9292"
       gateway:
         listen_address: "0.0.0.0:9393"
-        allowed_origins: ["*"]
+        allowed_origins:
+          - "http://localhost:3001"
+          - "http://localhost:5412"
+          - "http://127.0.0.1:3001"
+          - "http://127.0.0.1:5412"
         http: true
         read_timeout: 2s
         read_header_timeout: 2s
@@ -57,7 +67,11 @@ api:
         listen_address: "0.0.0.0:9292"
       gateway:
         listen_address: "0.0.0.0:9393"
-        allowed_origins: ["*"]
+        allowed_origins:
+          - "http://localhost:3001"
+          - "http://localhost:5412"
+          - "http://127.0.0.1:3001"
+          - "http://127.0.0.1:5412"
         http: true
         read_timeout: 2s
         read_header_timeout: 2s
@@ -70,7 +84,11 @@ api:
         listen_address: "0.0.0.0:9292"
       gateway:
         listen_address: "0.0.0.0:9393"
-        allowed_origins: ["*"]
+        allowed_origins:
+          - "http://localhost:3001"
+          - "http://localhost:5412"
+          - "http://127.0.0.1:3001"
+          - "http://127.0.0.1:5412"
         http: true
         read_timeout: 2s
         read_header_timeout: 2s
@@ -83,7 +101,11 @@ api:
         listen_address: "0.0.0.0:9292"
       gateway:
         listen_address: "0.0.0.0:9393"
-        allowed_origins: ["*"]
+        allowed_origins:
+          - "http://localhost:3001"
+          - "http://localhost:5412"
+          - "http://127.0.0.1:3001"
+          - "http://127.0.0.1:5412"
         http: true
         read_timeout: 2s
         read_header_timeout: 2s

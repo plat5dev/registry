@@ -26,8 +26,9 @@ fragments:
       mode: off
     otel:
       endpoint: "[[.Prompt.endpoint]]"
-      "[[if and .Prompt.header_name .Prompt.header_value]]headers[[end]]":
+      '[[if and .Prompt.header_name .Prompt.header_value]]headers[[end]]':
         "[[.Prompt.header_name]]": "${OTEL_AUTH_HEADER_VALUE}"
+      '[[if not (and .Prompt.header_name .Prompt.header_value)]]headers[[end]]': null
   env:
     - name: OTEL_AUTH_HEADER_VALUE
       value: "[[.Prompt.header_value]]"

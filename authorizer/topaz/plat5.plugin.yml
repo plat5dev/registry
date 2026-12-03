@@ -35,4 +35,4 @@ fragments:
     - ".env.local"
 
 next:
-  - "Edit authorizer/manifest.yaml to customize your Topaz ReBAC directory model"
+  - "Edit [[.TargetDir]]/manifest.yaml to customize your Topaz ReBAC directory model"

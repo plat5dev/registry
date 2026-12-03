@@ -47,3 +47,6 @@ fragments:
       value: "[[.Prompt.client_id]]"
   gitignore:
     - ".env.local"
+
+next:
+  - '[[if eq .Slot "operator-idp"]]Register http://localhost:5412/callback as an allowed redirect URI on your OIDC client[[else]]Register http://localhost:3001/callback as an allowed redirect URI on your OIDC client[[end]]'

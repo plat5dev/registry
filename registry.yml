@@ -134,6 +134,9 @@ entries:
         path: deploy/env-overlays
 
   # --- Templates: Application Services (indexed from plat5dev/templates) ---
+  # Release pinning: once plat5dev/templates is tagged, run
+  # `./scripts/pin-templates-release.sh <tag>` (e.g. v0.1.0) to pin every
+  # plat5dev/templates source ref to @<tag> with its verified sha256 digest.
   - id: go-fiber-service
     type: service
     description: Bare Go + Fiber domain service mounted at /<name> (use --as <name>)
@@ -141,7 +144,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//services/go-fiber-service@master
+        source: plat5dev/templates//services/go-fiber-service@v0.1.3
+        sha256: 7febc3a82eaee7b0017f3331c5c28f28daef9b113aaf2661e5ae3b1a726ec3ac
 
   - id: bun-effect-service
     type: service
@@ -150,7 +154,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//services/bun-effect-service@master
+        source: plat5dev/templates//services/bun-effect-service@v0.1.3
+        sha256: 7febc3a82eaee7b0017f3331c5c28f28daef9b113aaf2661e5ae3b1a726ec3ac
 
   - id: node-fastify-service
     type: service
@@ -159,7 +164,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//services/node-fastify-service@master
+        source: plat5dev/templates//services/node-fastify-service@v0.1.3
+        sha256: 7febc3a82eaee7b0017f3331c5c28f28daef9b113aaf2661e5ae3b1a726ec3ac
 
   # --- Templates: Consoles (indexed from plat5dev/templates) ---
   - id: solid-customer-console
@@ -169,7 +175,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//consoles/solid-customer-console@master
+        source: plat5dev/templates//consoles/solid-customer-console@v0.1.3
+        sha256: 7febc3a82eaee7b0017f3331c5c28f28daef9b113aaf2661e5ae3b1a726ec3ac
 
   - id: solid-operator-console
     type: operator-console
@@ -178,7 +185,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//consoles/solid-operator-console@master
+        source: plat5dev/templates//consoles/solid-operator-console@v0.1.3
+        sha256: 7febc3a82eaee7b0017f3331c5c28f28daef9b113aaf2661e5ae3b1a726ec3ac
 
   # --- Standalone Examples (indexed from plat5dev/templates) ---
   - id: tasks-saas
@@ -188,7 +196,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//examples/tasks-saas@master
+        source: plat5dev/templates//examples/tasks-saas@v0.1.3
+        sha256: 7febc3a82eaee7b0017f3331c5c28f28daef9b113aaf2661e5ae3b1a726ec3ac
 
   - id: topaz-documents
     type: example
@@ -197,7 +206,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//examples/topaz-documents@master
+        source: plat5dev/templates//examples/topaz-documents@v0.1.3
+        sha256: 7febc3a82eaee7b0017f3331c5c28f28daef9b113aaf2661e5ae3b1a726ec3ac
 
   - id: enterprise-sso
     type: example
@@ -206,4 +216,5 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//examples/enterprise-sso@master
+        source: plat5dev/templates//examples/enterprise-sso@v0.1.3
+        sha256: 7febc3a82eaee7b0017f3331c5c28f28daef9b113aaf2661e5ae3b1a726ec3ac

@@ -9,8 +9,8 @@
       "publicClient": true,
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": true,
-      "redirectUris": ["http://localhost:3001/*", "http://localhost:5412/*"],
-      "webOrigins": ["http://localhost:3001", "http://localhost:5412"],
+      "redirectUris": ["http://localhost:3001/callback", "http://127.0.0.1:3001/callback"],
+      "webOrigins": ["http://localhost:3001", "http://127.0.0.1:3001"],
       "protocolMappers": [
         {
           "name": "plat5-audience",
@@ -29,8 +29,8 @@
       "publicClient": true,
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": true,
-      "redirectUris": ["http://localhost:5412/*"],
-      "webOrigins": ["http://localhost:5412"],
+      "redirectUris": ["http://localhost:5412/callback", "http://127.0.0.1:5412/callback"],
+      "webOrigins": ["http://localhost:5412", "http://127.0.0.1:5412"],
       "protocolMappers": [
         {
           "name": "operator-audience",

@@ -9,5 +9,6 @@ capabilities:
 
 fragments:
   local:
-    modules:
+    '[[if eq .Slot "operator-idp"]]operator[[else]]modules[[end]]':
       auth: true
+    '[[if eq .Slot "operator-idp"]]operator_idp_config[[else]]idp_config[[end]]': null

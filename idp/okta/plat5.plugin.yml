@@ -40,4 +40,4 @@ fragments:
     - ".env.local"
 
 next:
-  - "In Okta → Application Settings, add the console origin + /callback as a Sign-in redirect URI"
+  - '[[if eq .Slot "operator-idp"]]In Okta → Application Settings, add http://localhost:5412/callback as a Sign-in redirect URI and http://localhost:5412 under Security → API → Trusted Origins[[else]]In Okta → Application Settings, add http://localhost:3001/callback as a Sign-in redirect URI and http://localhost:3001 under Security → API → Trusted Origins[[end]]'

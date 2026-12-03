@@ -24,3 +24,4 @@ fragments:
 
 next:
   - "Keycloak admin console: http://localhost:8080 (admin / admin), realm [[.ProjectID]]"
+  - '[[if eq .Slot "operator-idp"]]Seeded Keycloak operator user: operator@example.com / password[[else]]Seeded Keycloak dev user: dev@example.com / password[[end]]'

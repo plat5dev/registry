@@ -5,20 +5,140 @@ on:
   push:
     branches: [master, main]
 
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PLAT5_CLI_VERSION: v0.22.2
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - name: Install plat5 CLI
-        run: curl -fsSL https://plat5.com/install.sh | sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Install verified plat5 CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          ver="${PLAT5_CLI_VERSION#v}"
+          case "$(uname -m)" in
+            x86_64) arch="amd64" ;;
+            aarch64|arm64) arch="arm64" ;;
+            *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
+          esac
+          archive="plat5_${ver}_linux_${arch}.tar.gz"
+          base="https://github.com/plat5dev/cli/releases/download/${PLAT5_CLI_VERSION}"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          curl -fsSL "${base}/${archive}" -o "${tmp}/${archive}"
+          curl -fsSL "${base}/checksums.txt" -o "${tmp}/checksums.txt"
+          curl -fsSL "${base}/checksums.txt.bundle" -o "${tmp}/checksums.txt.bundle"
+          (
+            cd "$tmp"
+            cosign verify-blob \
+              --bundle checksums.txt.bundle \
+              --certificate-identity "https://github.com/plat5dev/cli/.github/workflows/release.yml@refs/tags/${PLAT5_CLI_VERSION}" \
+              --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+              checksums.txt
+            grep -E "^[0-9a-f]{64}  ${archive}$" checksums.txt | sha256sum -c -
+          )
+          mkdir -p "${HOME}/.local/bin"
+          tar -xzf "${tmp}/${archive}" -C "${HOME}/.local/bin" plat5
+          echo "${HOME}/.local/bin" >> "$GITHUB_PATH"
       - name: Validate registry.yml, inline manifests, and sample assemblies
+        shell: bash
         run: plat5 registry validate .
       - name: Live remote init smoke test (tasks-saas example)
+        shell: bash
         run: |
+          set -euo pipefail
           plat5 init /tmp/plat5-smoke-example --registry . --example tasks-saas -y
           cd /tmp/plat5-smoke-example && plat5 validate
       - name: Live remote init smoke test (adaptive blueprint)
+        shell: bash
         run: |
+          set -euo pipefail
           plat5 init /tmp/plat5-smoke-adaptive --registry . --service go-fiber-service -y
           cd /tmp/plat5-smoke-adaptive && plat5 validate
+      - name: Day-2 switch-back smoke tests (IdP, authorizer, observability)
+        shell: bash
+        run: |
+          set -euo pipefail
+          reg_dir="$(pwd)"
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+
+          # 1. IdP switch-back: init -> add auth0 -> add plat5-auth (customer & operator slots)
+          plat5 init "$work/idp-switch" --registry "$reg_dir" -y
+          (
+            cd "$work/idp-switch"
+            plat5 add auth0 --registry "$reg_dir" -y --no-verify \
+              --set domain=acme.us.auth0.com \
+              --set audience=https://api.acme.com
+            grep -q '^idp_config:' plat5.local.yml
+            plat5 add plat5-auth --registry "$reg_dir" -y
+            ! grep -q '^idp_config:' plat5.local.yml
+            grep -q 'auth: true' plat5.local.yml
+            plat5 add auth0 --slot operator-idp --registry "$reg_dir" -y --no-verify \
+              --set domain=acme.us.auth0.com \
+              --set audience=https://op.acme.com
+            grep -q '^operator_idp_config:' plat5.local.yml
+            plat5 add plat5-auth --slot operator-idp --registry "$reg_dir" -y
+            ! grep -q '^operator_idp_config:' plat5.local.yml
+            plat5 validate
+          )
+
+          # 2. Authorizer switch-back: init -> add cerbos/topaz -> add plat5-rbac (customer & operator slots)
+          plat5 init "$work/authz-cerbos" --registry "$reg_dir" -y
+          (
+            cd "$work/authz-cerbos"
+            plat5 add cerbos --registry "$reg_dir" -y
+            grep -q '^authorizer:' plat5.yml
+            plat5 add plat5-rbac --registry "$reg_dir" -y
+            ! grep -q '^authorizer:' plat5.yml
+            plat5 validate
+            plat5 add cerbos --slot operator-authorizer --registry "$reg_dir" -y
+            grep -q 'mode: authzen' operator.yml
+            plat5 add plat5-rbac --slot operator-authorizer --registry "$reg_dir" -y
+            grep -q 'mode: disabled' operator.yml
+            plat5 validate
+          )
+          plat5 init "$work/authz-topaz" --registry "$reg_dir" -y
+          (
+            cd "$work/authz-topaz"
+            plat5 add topaz --registry "$reg_dir" -y
+            grep -q '^authorizer:' plat5.yml
+            plat5 add plat5-rbac --registry "$reg_dir" -y
+            ! grep -q '^authorizer:' plat5.yml
+            grep -q '^roles:' plat5.yml
+            grep -q '^creator_role:' plat5.yml
+            plat5 validate
+          )
+
+          # 3. Observability switch-back: init -> add grafana-cloud -> add custom-otlp -> add local-lgtm
+          plat5 init "$work/obs-switch" --registry "$reg_dir" -y
+          (
+            cd "$work/obs-switch"
+            plat5 add grafana-cloud --registry "$reg_dir" -y \
+              --set otlp_endpoint=https://otlp.grafana.net/otlp \
+              --set instance_id=12345 \
+              --set api_token=glc_smoke_test_token
+            grep -q 'mode: alloy-only' plat5.local.yml
+            grep -q 'Authorization:' plat5.local.yml
+            plat5 add custom-otlp --registry "$reg_dir" -y \
+              --set endpoint=https://api.honeycomb.io
+            grep -Eq 'mode:[[:space:]]*"?off"?' plat5.local.yml
+            ! grep -q 'headers:' plat5.local.yml
+            ! grep -q 'Authorization:' plat5.local.yml
+            plat5 add local-lgtm --registry "$reg_dir" -y
+            grep -q 'mode: local' plat5.local.yml
+            ! grep -q '^otel:' plat5.local.yml
+            plat5 validate
+          )

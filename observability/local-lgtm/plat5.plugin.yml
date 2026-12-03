@@ -8,3 +8,4 @@ fragments:
   local:
     observability:
       mode: local
+    otel: null

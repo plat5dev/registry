@@ -7,3 +7,27 @@ cli: ">=0.21.0"
 capabilities:
   permission_separator: ":"
   authorizer_style: rbac
+
+fragments:
+  plat5:
+    authorizer: null
+    permission_separator: null
+    '[[if and (not .ManagesRoles) (eq (len .KindNames) 1)]]roles[[end]]':
+      admin:
+        permissions: ["*"]
+        bindable_at: ["[[index .KindNames 0]]"]
+    '[[if and (not .ManagesRoles) (eq (len .KindNames) 2)]]roles[[end]]':
+      admin:
+        permissions: ["*"]
+        bindable_at: ["[[index .KindNames 0]]", "[[index .KindNames 1]]"]
+    '[[if and (not .ManagesRoles) (eq (len .KindNames) 3)]]roles[[end]]':
+      admin:
+        permissions: ["*"]
+        bindable_at: ["[[index .KindNames 0]]", "[[index .KindNames 1]]", "[[index .KindNames 2]]"]
+    '[[if and (not .ManagesRoles) (ge (len .KindNames) 1) (le (len .KindNames) 3)]]creator_role[[end]]': admin
+  operator:
+    authorizer:
+      mode: disabled
+
+next:
+  - '[[if .HasAuthorizer]]Review roles and permissions in plat5.yml (switched back from external authorizer)[[end]]'

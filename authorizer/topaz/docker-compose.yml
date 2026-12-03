@@ -3,7 +3,7 @@ services:
     image: ghcr.io/aserto-dev/topaz:0.33.28
     command: ["run", "--config-file", "/config/config.yaml"]
     ports:
-      - "127.0.0.1:${TOPAZ_PORT:-9393}:9393"
+      - "${PLAT5_BIND_HOST:-127.0.0.1}:${TOPAZ_PORT:-9393}:9393"
     volumes:
       - ./config.yaml:/config/config.yaml:ro
       - topaz_data:/data

@@ -41,4 +41,4 @@ fragments:
     - ".env.local"
 
 next:
-  - "In Auth0 → Application Settings, add http://localhost:3001/callback to Allowed Callback URLs and http://localhost:3001 to Allowed Web Origins"
+  - '[[if eq .Slot "operator-idp"]]In Auth0 → Application Settings, add http://localhost:5412/callback to Allowed Callback URLs and http://localhost:5412 to Allowed Web Origins (and ensure your Auth0 API identifier matches [[.Prompt.audience]])[[else]]In Auth0 → Application Settings, add http://localhost:3001/callback to Allowed Callback URLs and http://localhost:3001 to Allowed Web Origins (and ensure your Auth0 API identifier matches [[.Prompt.audience]])[[end]]'
