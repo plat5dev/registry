@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 env:
-  PLAT5_CLI_VERSION: v0.22.2
+  PLAT5_CLI_VERSION: v0.23.0
 
 jobs:
   validate:

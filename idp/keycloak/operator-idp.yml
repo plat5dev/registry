@@ -1,7 +1,9 @@
 issuers:
   - name: keycloak-operator
-    issuer: "http://localhost:8080/realms/[[.ProjectID]]"
-    jwks_uri: "http://keycloak:8080/realms/[[.ProjectID]]/protocol/openid-connect/certs"
+    issuer: "http://localhost:8080/realms/[[.ProjectID]]-operator"
+    jwks_uri: "http://keycloak:8080/realms/[[.ProjectID]]-operator/protocol/openid-connect/certs"
     audiences: [operator-console]
     subject_claim: sub
     name_claims: [name, preferred_username]
+    policy_claims:
+      roles: roles

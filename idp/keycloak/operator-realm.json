@@ -1,0 +1,64 @@
+{
+  "realm": "[[.ProjectID]]-operator",
+  "enabled": true,
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "operator", "description": "Full platform operator access" },
+      { "name": "support-admin", "description": "Support administrator access" },
+      { "name": "support-readonly", "description": "Read-only support access" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "operator-console",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:5412/callback", "http://127.0.0.1:5412/callback"],
+      "webOrigins": ["http://localhost:5412", "http://127.0.0.1:5412"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5412##http://127.0.0.1:5412"
+      },
+      "protocolMappers": [
+        {
+          "name": "operator-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "operator-console",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "operator-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "operator",
+      "email": "operator@example.com",
+      "firstName": "Operator",
+      "lastName": "Admin",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": ["operator"],
+      "credentials": [
+        { "type": "password", "value": "password", "temporary": false }
+      ]
+    }
+  ]
+}

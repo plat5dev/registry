@@ -22,7 +22,7 @@ resourcePolicy:
       effect: EFFECT_ALLOW
       roles: ["viewer"]
     # Operator gateway node-scoped requests (subject.type == "operator", lowercase HTTP-verb actions;
-    # "admin" is already covered by the wildcard rule above).
+    # evaluates operator JWT claims forwarded under subject.properties.claims via policy_claims in operator.yml).
     - actions:
         - "get"
         - "head"
@@ -31,9 +31,15 @@ resourcePolicy:
         - "patch"
         - "delete"
       effect: EFFECT_ALLOW
-      roles: ["operator", "support-admin"]
+      roles: ["*"]
+      condition:
+        match:
+          expr: 'has(P.attr.claims) && has(P.attr.claims.roles) && type(P.attr.claims.roles) == list && ("operator" in P.attr.claims.roles || "support-admin" in P.attr.claims.roles || "admin" in P.attr.claims.roles)'
     - actions:
         - "get"
         - "head"
       effect: EFFECT_ALLOW
-      roles: ["support-readonly"]
+      roles: ["*"]
+      condition:
+        match:
+          expr: 'has(P.attr.claims) && has(P.attr.claims.roles) && type(P.attr.claims.roles) == list && "support-readonly" in P.attr.claims.roles'

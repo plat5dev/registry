@@ -19,6 +19,8 @@ fragments:
   operator:
     authorizer:
       mode: authzen
+    policy_claims:
+      - roles
   infra_compose: docker-compose.yml
   env:
     - name: '[[if eq .Slot "operator-authorizer"]]OPERATOR_AUTHORIZER_URL[[else]]AUTHORIZER_URL[[end]]'

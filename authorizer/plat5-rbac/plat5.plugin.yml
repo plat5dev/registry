@@ -2,7 +2,7 @@ schema: 1
 name: plat5-rbac
 type: authorizer
 description: Plat5 built-in hierarchical RBAC
-cli: ">=0.21.0"
+cli: ">=0.23.0"
 
 capabilities:
   permission_separator: ":"
@@ -12,19 +12,11 @@ fragments:
   plat5:
     authorizer: null
     permission_separator: null
-    '[[if and (not .ManagesRoles) (eq (len .KindNames) 1)]]roles[[end]]':
+    '[[if and (not .ManagesRoles) (ge (len .KindNames) 1)]]roles[[end]]':
       admin:
         permissions: ["*"]
-        bindable_at: ["[[index .KindNames 0]]"]
-    '[[if and (not .ManagesRoles) (eq (len .KindNames) 2)]]roles[[end]]':
-      admin:
-        permissions: ["*"]
-        bindable_at: ["[[index .KindNames 0]]", "[[index .KindNames 1]]"]
-    '[[if and (not .ManagesRoles) (eq (len .KindNames) 3)]]roles[[end]]':
-      admin:
-        permissions: ["*"]
-        bindable_at: ["[[index .KindNames 0]]", "[[index .KindNames 1]]", "[[index .KindNames 2]]"]
-    '[[if and (not .ManagesRoles) (ge (len .KindNames) 1) (le (len .KindNames) 3)]]creator_role[[end]]': admin
+        bindable_at: '[[list .KindNames]]'
+    '[[if and (not .ManagesRoles) (ge (len .KindNames) 1)]]creator_role[[end]]': admin
   operator:
     authorizer:
       mode: disabled

@@ -6,7 +6,8 @@ cli: ">=0.21.0"
 
 render:
   - docker-compose.yml
-  - realm-export.json
+  - customer-realm.json
+  - operator-realm.json
   - idp.yml
   - operator-idp.yml
 
@@ -23,5 +24,5 @@ fragments:
     - ".env.local"
 
 next:
-  - "Keycloak admin console: http://localhost:8080 (admin / admin), realm [[.ProjectID]]"
+  - '[[if eq .Slot "operator-idp"]]Keycloak admin console: http://localhost:8080 (admin / admin), realm [[.ProjectID]]-operator[[else]]Keycloak admin console: http://localhost:8080 (admin / admin), realm [[.ProjectID]]-customer[[end]]'
   - '[[if eq .Slot "operator-idp"]]Seeded Keycloak operator user: operator@example.com / password[[else]]Seeded Keycloak dev user: dev@example.com / password[[end]]'
