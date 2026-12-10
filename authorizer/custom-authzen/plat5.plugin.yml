@@ -30,9 +30,10 @@ prompts:
 fragments:
   plat5:
     permission_separator: "[[.Prompt.separator]]"
-    roles: null
-    creator_role: null
-    custom_roles: null
+    '[[if ge (len .KindNames) 1]]tenancy[[end]]':
+      roles: null
+      creator_role: null
+      custom_roles: null
     authorizer:
       mode: authzen
       roles_property: null

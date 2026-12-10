@@ -12,11 +12,12 @@ fragments:
   plat5:
     authorizer: null
     permission_separator: null
-    '[[if and (not .ManagesRoles) (ge (len .KindNames) 1)]]roles[[end]]':
-      admin:
-        permissions: ["*"]
-        bindable_at: '[[list .KindNames]]'
-    '[[if and (not .ManagesRoles) (ge (len .KindNames) 1)]]creator_role[[end]]': admin
+    '[[if and (not .ManagesRoles) (ge (len .KindNames) 1)]]tenancy[[end]]':
+      roles:
+        admin:
+          permissions: ["*"]
+          bindable_at: '[[list .KindNames]]'
+      creator_role: admin
   operator:
     authorizer:
       mode: disabled

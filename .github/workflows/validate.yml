@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 env:
-  PLAT5_CLI_VERSION: v0.23.0
+  PLAT5_CLI_VERSION: v0.24.0
 
 jobs:
   validate:
@@ -55,18 +55,22 @@ jobs:
       - name: Validate registry.yml, inline manifests, and sample assemblies
         shell: bash
         run: plat5 registry validate .
-      - name: Live remote init smoke test (tasks-saas example)
+      - name: Live remote init smoke test (tasks-saas and user-first-topaz examples)
         shell: bash
         run: |
           set -euo pipefail
           plat5 init /tmp/plat5-smoke-example --registry . --example tasks-saas -y
-          cd /tmp/plat5-smoke-example && plat5 validate
-      - name: Live remote init smoke test (adaptive blueprint)
+          (cd /tmp/plat5-smoke-example && plat5 validate)
+          plat5 init /tmp/plat5-smoke-user-first --registry . --example user-first-topaz -y
+          (cd /tmp/plat5-smoke-user-first && plat5 validate)
+      - name: Live remote init smoke test (adaptive blueprint, multi-tenant and user-first)
         shell: bash
         run: |
           set -euo pipefail
           plat5 init /tmp/plat5-smoke-adaptive --registry . --service go-fiber-service -y
-          cd /tmp/plat5-smoke-adaptive && plat5 validate
+          (cd /tmp/plat5-smoke-adaptive && plat5 validate)
+          plat5 init /tmp/plat5-smoke-user-first-bp --registry . --tenancy none --authorizer topaz --service go-fiber-service:api -y
+          (cd /tmp/plat5-smoke-user-first-bp && plat5 validate)
       - name: Day-2 switch-back smoke tests (IdP, authorizer, observability)
         shell: bash
         run: |
@@ -117,8 +121,8 @@ jobs:
             grep -q '^authorizer:' plat5.yml
             plat5 add plat5-rbac --registry "$reg_dir" -y
             ! grep -q '^authorizer:' plat5.yml
-            grep -q '^roles:' plat5.yml
-            grep -q '^creator_role:' plat5.yml
+            grep -q 'roles:' plat5.yml
+            grep -q 'creator_role:' plat5.yml
             plat5 validate
           )
 

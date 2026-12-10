@@ -2,6 +2,7 @@ model:
   version: 3
 
 types:
+  user: {}
   member: {}
 
   organization:
