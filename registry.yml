@@ -144,8 +144,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//services/go-fiber-service@v0.2.0
-        sha256: 44102a8bda44a28be46b1798d777d939cb9604fa0d0c13c29bad6eabec343f4a
+        source: plat5dev/templates//services/go-fiber-service@v0.2.1
+        sha256: dbc5c9eff5a9510bb72d38d2746ecc85458e4747ec1184074baf48ca439000c2
 
   - id: bun-effect-service
     type: service
@@ -154,8 +154,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//services/bun-effect-service@v0.2.0
-        sha256: 44102a8bda44a28be46b1798d777d939cb9604fa0d0c13c29bad6eabec343f4a
+        source: plat5dev/templates//services/bun-effect-service@v0.2.1
+        sha256: dbc5c9eff5a9510bb72d38d2746ecc85458e4747ec1184074baf48ca439000c2
 
   - id: node-fastify-service
     type: service
@@ -164,8 +164,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//services/node-fastify-service@v0.2.0
-        sha256: 44102a8bda44a28be46b1798d777d939cb9604fa0d0c13c29bad6eabec343f4a
+        source: plat5dev/templates//services/node-fastify-service@v0.2.1
+        sha256: dbc5c9eff5a9510bb72d38d2746ecc85458e4747ec1184074baf48ca439000c2
 
   # --- Templates: Consoles (indexed from plat5dev/templates) ---
   - id: solid-customer-console
@@ -175,8 +175,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//consoles/solid-customer-console@v0.2.0
-        sha256: 44102a8bda44a28be46b1798d777d939cb9604fa0d0c13c29bad6eabec343f4a
+        source: plat5dev/templates//consoles/solid-customer-console@v0.2.1
+        sha256: dbc5c9eff5a9510bb72d38d2746ecc85458e4747ec1184074baf48ca439000c2
 
   - id: solid-operator-console
     type: operator-console
@@ -185,8 +185,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//consoles/solid-operator-console@v0.2.0
-        sha256: 44102a8bda44a28be46b1798d777d939cb9604fa0d0c13c29bad6eabec343f4a
+        source: plat5dev/templates//consoles/solid-operator-console@v0.2.1
+        sha256: dbc5c9eff5a9510bb72d38d2746ecc85458e4747ec1184074baf48ca439000c2
 
   # --- Standalone Examples (indexed from plat5dev/templates) ---
   - id: tasks-saas
@@ -196,8 +196,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//examples/tasks-saas@v0.2.0
-        sha256: 44102a8bda44a28be46b1798d777d939cb9604fa0d0c13c29bad6eabec343f4a
+        source: plat5dev/templates//examples/tasks-saas@v0.2.1
+        sha256: dbc5c9eff5a9510bb72d38d2746ecc85458e4747ec1184074baf48ca439000c2
 
   - id: topaz-documents
     type: example
@@ -206,8 +206,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//examples/topaz-documents@v0.2.0
-        sha256: 44102a8bda44a28be46b1798d777d939cb9604fa0d0c13c29bad6eabec343f4a
+        source: plat5dev/templates//examples/topaz-documents@v0.2.1
+        sha256: dbc5c9eff5a9510bb72d38d2746ecc85458e4747ec1184074baf48ca439000c2
 
   - id: user-first-topaz
     type: example
@@ -216,8 +216,8 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//examples/user-first-topaz@v0.2.0
-        sha256: 44102a8bda44a28be46b1798d777d939cb9604fa0d0c13c29bad6eabec343f4a
+        source: plat5dev/templates//examples/user-first-topaz@v0.2.1
+        sha256: dbc5c9eff5a9510bb72d38d2746ecc85458e4747ec1184074baf48ca439000c2
 
   - id: enterprise-sso
     type: example
@@ -226,5 +226,5 @@ entries:
     versions:
       - version: 1.0.0
         cli: ">=0.21.0"
-        source: plat5dev/templates//examples/enterprise-sso@v0.2.0
-        sha256: 44102a8bda44a28be46b1798d777d939cb9604fa0d0c13c29bad6eabec343f4a
+        source: plat5dev/templates//examples/enterprise-sso@v0.2.1
+        sha256: dbc5c9eff5a9510bb72d38d2746ecc85458e4747ec1184074baf48ca439000c2
